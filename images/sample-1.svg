@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#5b7fa6"/>
+  <text x="400" y="280" font-size="56" text-anchor="middle" fill="#ffffff" font-family="sans-serif">仮の画像 1</text>
+  <text x="400" y="350" font-size="28" text-anchor="middle" fill="#ffffff" font-family="sans-serif">（あとで本物の写真に差し替え）</text>
+</svg>

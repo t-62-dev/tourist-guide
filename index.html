@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>観光地クイズ｜通訳案内士 地理対策</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="quiz">
+    <header class="quiz-header">
+      <h1>観光地クイズ</h1>
+      <p id="progress" class="progress"></p>
+    </header>
+
+    <figure class="photo">
+      <img id="photo" src="" alt="観光地の写真">
+      <figcaption id="credit" class="credit"></figcaption>
+    </figure>
+
+    <p class="question">この観光地の名前は？</p>
+
+    <div id="choices" class="choices"></div>
+
+    <section id="result" class="result" hidden>
+      <p id="judge" class="judge"></p>
+      <dl class="info">
+        <dt>名前</dt><dd id="info-name"></dd>
+        <dt>都道府県</dt><dd id="info-prefecture"></dd>
+        <dt>分類</dt><dd id="info-category"></dd>
+      </dl>
+      <p id="info-description" class="description"></p>
+      <button id="next" class="next-button" type="button">次の問題へ</button>
+    </section>
+
+    <p id="message" class="message" hidden></p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

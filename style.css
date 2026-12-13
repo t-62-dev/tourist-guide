@@ -1,0 +1,162 @@
+/* ===== 全体 ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f1ea;
+  color: #2b2b2b;
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  line-height: 1.6;
+}
+
+.quiz {
+  max-width: 640px;      /* パソコンでも横に広がりすぎないように */
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ===== 見出し ===== */
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+}
+
+.progress {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* ===== 写真 ===== */
+.photo {
+  margin: 0;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #ddd;
+}
+
+.credit {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: #777;
+  text-align: right;
+}
+
+.question {
+  margin: 16px 0 8px;
+  font-weight: bold;
+}
+
+/* ===== 4択ボタン ===== */
+.choices {
+  display: grid;
+  grid-template-columns: 1fr;   /* スマホでは縦に1列 */
+  gap: 10px;
+}
+
+@media (min-width: 520px) {
+  .choices {
+    grid-template-columns: 1fr 1fr;   /* 画面が広いときは2列 */
+  }
+}
+
+.choice-button {
+  padding: 14px 12px;
+  font-size: 1.05rem;
+  border: 2px solid #c9c2b2;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+}
+
+.choice-button:hover:not(:disabled) {
+  border-color: #8a7f68;
+}
+
+.choice-button:disabled {
+  cursor: default;
+}
+
+.choice-button.correct {
+  border-color: #2e8b57;
+  background: #e3f4ea;
+  font-weight: bold;
+}
+
+.choice-button.wrong {
+  border-color: #c0392b;
+  background: #fbe5e2;
+}
+
+/* ===== 答え合わせ ===== */
+.result {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.judge {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.judge.correct {
+  color: #2e8b57;
+}
+
+.judge.wrong {
+  color: #c0392b;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.info dt {
+  color: #777;
+}
+
+.info dd {
+  margin: 0;
+}
+
+.description {
+  margin: 12px 0;
+}
+
+.next-button {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.05rem;
+  border: none;
+  border-radius: 8px;
+  background: #3b5b8a;
+  color: #fff;
+  cursor: pointer;
+}
+
+.message {
+  padding: 16px;
+  border-radius: 8px;
+  background: #fff;
+}

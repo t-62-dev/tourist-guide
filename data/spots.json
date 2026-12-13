@@ -1,0 +1,39 @@
+{
+  "spots": [
+    {
+      "name": "姫路城",
+      "prefecture": "兵庫県",
+      "category": "世界遺産（文化）",
+      "description": "白い外壁から「白鷺城（しらさぎじょう）」とも呼ばれる。1993年に法隆寺とともに日本初の世界文化遺産に登録された。",
+      "image": "sample-1.svg",
+      "imageSource": "仮画像（自作）",
+      "license": "なし（仮画像）"
+    },
+    {
+      "name": "屋久島",
+      "prefecture": "鹿児島県",
+      "category": "世界遺産（自然）",
+      "description": "樹齢数千年といわれる縄文杉で知られる島。1993年に白神山地とともに日本初の世界自然遺産に登録された。",
+      "image": "sample-2.svg",
+      "imageSource": "仮画像（自作）",
+      "license": "なし（仮画像）"
+    },
+    {
+      "name": "兼六園",
+      "prefecture": "石川県",
+      "category": "名勝",
+      "description": "金沢市にある大名庭園で、特別名勝。水戸の偕楽園、岡山の後楽園とともに「日本三名園」の一つ。",
+      "image": "sample-3.svg",
+      "imageSource": "仮画像（自作）",
+      "license": "なし（仮画像）"
+    }
+  ],
+  "extraChoices": [
+    "厳島神社",
+    "白川郷",
+    "松本城",
+    "知床",
+    "偕楽園",
+    "金閣寺（鹿苑寺）"
+  ]
+}
