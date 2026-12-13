@@ -1,39 +1,94 @@
 {
   "spots": [
     {
+      "name": "法隆寺",
+      "prefecture": "奈良県",
+      "category": "世界遺産（文化）",
+      "description": "現存する世界最古の木造建築群。1993年に「法隆寺地域の仏教建造物」として日本初の世界遺産に登録",
+      "image": "horyuji.jpg",
+      "imageSource": "663highland / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Horyu-ji06s3200.jpg",
+      "license": "CC BY 2.5"
+    },
+    {
       "name": "姫路城",
       "prefecture": "兵庫県",
       "category": "世界遺産（文化）",
-      "description": "白い外壁から「白鷺城（しらさぎじょう）」とも呼ばれる。1993年に法隆寺とともに日本初の世界文化遺産に登録された。",
-      "image": "sample-1.svg",
-      "imageSource": "仮画像（自作）",
-      "license": "なし（仮画像）"
+      "description": "白い外観から「白鷺城」と呼ばれる。天守は国宝で、1993年に日本初の世界遺産のひとつとして登録",
+      "image": "himejijo.jpg",
+      "imageSource": "Reggaeman / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Himeji_Castle_The_Keep_Towers.jpg",
+      "license": "パブリックドメイン"
+    },
+    {
+      "name": "古都京都の文化財",
+      "prefecture": "京都府・滋賀県",
+      "category": "世界遺産（文化）",
+      "description": "京都市・宇治市・大津市の17の寺社と城（清水寺、金閣寺、二条城など）。1994年に登録",
+      "image": "kyoto.jpg",
+      "imageSource": "Fg2 / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kinkaku3402.jpg",
+      "license": "パブリックドメイン"
+    },
+    {
+      "name": "白川郷・五箇山の合掌造り集落",
+      "prefecture": "岐阜県・富山県",
+      "category": "世界遺産（文化）",
+      "description": "急な茅葺き屋根の合掌造りが残る山あいの集落。1995年に登録",
+      "image": "shirakawago.jpg",
+      "imageSource": "663highland / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ogi_Shirakawa-gō,_Gifu,_Japan.jpg",
+      "license": "CC BY 2.5（GFDLとの選択制）"
+    },
+    {
+      "name": "原爆ドーム",
+      "prefecture": "広島県",
+      "category": "世界遺産（文化）",
+      "description": "1945年の原子爆弾の被害を伝える建物。核兵器廃絶と平和を訴える遺産として1996年に登録",
+      "image": "genbakudome.jpg",
+      "imageSource": "Fg2 / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:HiroshimaGembakuDome6747.jpg",
+      "license": "パブリックドメイン"
+    },
+    {
+      "name": "厳島神社",
+      "prefecture": "広島県",
+      "category": "世界遺産（文化）",
+      "description": "海の上に建つ社殿と大鳥居で知られる。平清盛が今の形に整えた。1996年に登録",
+      "image": "itsukushima.jpg",
+      "imageSource": "Fg2 / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:ItsukushimaTorii7379.jpg",
+      "license": "パブリックドメイン"
+    },
+    {
+      "name": "日光の社寺",
+      "prefecture": "栃木県",
+      "category": "世界遺産（文化）",
+      "description": "東照宮・二荒山神社・輪王寺の「二社一寺」。徳川家康をまつる東照宮の陽明門が有名。1999年に登録",
+      "image": "nikko.jpg",
+      "imageSource": "Fg2 / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:NikkoYomeimonInsideView5200.jpg",
+      "license": "パブリックドメイン"
     },
     {
       "name": "屋久島",
       "prefecture": "鹿児島県",
       "category": "世界遺産（自然）",
-      "description": "樹齢数千年といわれる縄文杉で知られる島。1993年に白神山地とともに日本初の世界自然遺産に登録された。",
-      "image": "sample-2.svg",
-      "imageSource": "仮画像（自作）",
-      "license": "なし（仮画像）"
+      "description": "樹齢数千年といわれる縄文杉などの屋久杉の森。1993年に白神山地とともに日本初の世界自然遺産に登録",
+      "image": "yakushima.jpg",
+      "imageSource": "JoshBerglund19 (Flickr) / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Jomon_Sugi.jpg",
+      "license": "CC BY 2.0"
     },
     {
-      "name": "兼六園",
-      "prefecture": "石川県",
-      "category": "名勝",
-      "description": "金沢市にある大名庭園で、特別名勝。水戸の偕楽園、岡山の後楽園とともに「日本三名園」の一つ。",
-      "image": "sample-3.svg",
-      "imageSource": "仮画像（自作）",
-      "license": "なし（仮画像）"
+      "name": "知床",
+      "prefecture": "北海道",
+      "category": "世界遺産（自然）",
+      "description": "流氷がもたらす豊かな海と陸の生態系が評価された半島。2005年に登録",
+      "image": "shiretoko.jpg",
+      "imageSource": "663highland / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:140829_At_Shiretoko_Goko_Lakes_Hokkaido_Japan09s3.jpg",
+      "license": "CC BY 2.5"
+    },
+    {
+      "name": "富士山",
+      "prefecture": "静岡県・山梨県",
+      "category": "世界遺産（文化）",
+      "description": "「信仰の対象と芸術の源泉」として、自然遺産ではなく文化遺産で2013年に登録",
+      "image": "fujisan.jpg",
+      "imageSource": "Manishprabhune / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Chureito_Pagoda_and_Mount_Fuji.jpg",
+      "license": "CC BY-SA 4.0"
     }
-  ],
-  "extraChoices": [
-    "厳島神社",
-    "白川郷",
-    "松本城",
-    "知床",
-    "偕楽園",
-    "金閣寺（鹿苑寺）"
   ]
 }

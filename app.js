@@ -19,7 +19,6 @@ const messageEl = document.getElementById("message");
 
 // クイズの状態
 let spots = [];         // 全問題
-let extraChoices = [];  // 不正解用に追加で使える名前
 let order = [];         // 出題する順番
 let current = 0;        // 今何問目か（0から数える）
 let score = 0;          // 正解数
@@ -36,20 +35,11 @@ function shuffle(array) {
 
 // 正解の観光地に対して、4つの選択肢（正解1＋不正解3）を作る
 function makeChoices(answer) {
-  // まず、データの中のほかの観光地名から不正解を選ぶ
+  // データの中のほかの観光地名から、不正解を3つ選ぶ
   const otherNames = spots
     .map((spot) => spot.name)
     .filter((name) => name !== answer.name);
-  let wrongNames = shuffle(otherNames).slice(0, CHOICE_COUNT - 1);
-
-  // 問題数が少なくて足りないときは、extraChoices から補う
-  if (wrongNames.length < CHOICE_COUNT - 1) {
-    const extras = extraChoices.filter(
-      (name) => name !== answer.name && !wrongNames.includes(name)
-    );
-    const needed = CHOICE_COUNT - 1 - wrongNames.length;
-    wrongNames = wrongNames.concat(shuffle(extras).slice(0, needed));
-  }
+  const wrongNames = shuffle(otherNames).slice(0, CHOICE_COUNT - 1);
 
   return shuffle([answer.name, ...wrongNames]);
 }
@@ -151,7 +141,6 @@ async function loadData() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     spots = data.spots;
-    extraChoices = data.extraChoices || [];
     startQuiz();
   } catch (error) {
     console.error(error);

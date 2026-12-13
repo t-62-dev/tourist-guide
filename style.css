@@ -44,9 +44,9 @@ h1 {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  object-fit: contain;   /* 縦長の写真も切れずに全体が見えるように */
   border-radius: 8px;
-  background: #ddd;
+  background: #2b2b2b;
 }
 
 .credit {
@@ -54,6 +54,7 @@ h1 {
   font-size: 0.75rem;
   color: #777;
   text-align: right;
+  overflow-wrap: anywhere;   /* 長いURLでも画面からはみ出さないように折り返す */
 }
 
 .question {
