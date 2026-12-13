@@ -1,7 +1,8 @@
 // =============================================
 // 観光地クイズ（写真を見て名前を4択で当てる）
 // ・1日10問のノルマ制
-// ・連続日数、今日の正解数、これまでの正答率をブラウザの中に記録する
+// ・連続日数、今日の正解数、通算の正答率をブラウザの中に記録する
+// ・開くとスタート画面。左上の「観光地クイズ」でいつでもスタート画面に戻れる
 // =============================================
 
 // 設定
@@ -23,9 +24,14 @@ const judgeEl = document.getElementById("judge");
 const nextButton = document.getElementById("next");
 const messageEl = document.getElementById("message");
 const quizAreaEl = document.getElementById("quiz-area");
+const statsEl = document.getElementById("stats");
 const streakEl = document.getElementById("stat-streak");
+const todayLabelEl = document.getElementById("stat-today-label");
 const todayEl = document.getElementById("stat-today");
 const rateEl = document.getElementById("stat-rate");
+const startEl = document.getElementById("start");
+const startButton = document.getElementById("start-button");
+const homeButton = document.getElementById("home-button");
 
 // クイズの状態
 let spots = [];    // 全問題
@@ -101,36 +107,37 @@ function currentStreak() {
 // 今日の分の問題を用意する（日付が変わっていたら新しく DAILY_COUNT 問選ぶ）
 function prepareToday() {
   const today = todayString();
-  const startedToday = record.today && record.today.date === today;
+  const count = Math.min(DAILY_COUNT, spots.length);
 
-  // 今日すでに始めているときは、その日に決めた問題数のまま続ける
-  // （例：ノルマを5問から10問に変えた日は、今日の分だけ5問のまま。明日から10問）
-  const count = startedToday
-    ? record.today.questions.length
-    : Math.min(DAILY_COUNT, spots.length);
-
-  if (startedToday) {
-    // 今日すでに始めている：同じ問題の続きから
-    order = record.today.questions
-      .map((name) => spots.find((spot) => spot.name === name))
-      .filter(Boolean);
-  }
-
-  if (!startedToday || order.length !== count) {
-    // 新しい日（または問題データが変わって今日の問題が見つからない）：問題を選ぶ
+  if (!record.today || record.today.date !== today) {
+    // 新しい日：問題を選ぶ
     order = pickTodayQuestions(count);
     record.today = {
       date: today,
       questions: order.map((spot) => spot.name),
-      answered: record.today && record.today.date === today ? record.today.answered : 0,
-      correct: record.today && record.today.date === today ? record.today.correct : 0,
-      practiced: record.today && record.today.date === today ? record.today.practiced || [] : [],
+      answered: 0,
+      correct: 0,
+      practiced: [],
     };
     saveRecord();
+  } else {
+    // 今日すでに始めている：同じ問題の続きから（問題データから消えた名前は除く）
+    order = record.today.questions
+      .map((name) => spots.find((spot) => spot.name === name))
+      .filter(Boolean);
+
+    // 今日の問題が DAILY_COUNT 問より少ないとき（例：ノルマを5問から10問に変えた日）は、
+    // 答えた分はそのまま数え、足りない分だけ問題を足す
+    if (order.length < count) {
+      const extra = pickTodayQuestions(count - order.length, order);
+      order = [...order, ...extra];
+      record.today.questions = order.map((spot) => spot.name);
+      saveRecord();
+    }
   }
 
   if (!record.today.practiced) record.today.practiced = []; // 古い記録への対応
-  current = record.today.answered;
+  current = Math.min(record.today.answered, order.length);
 }
 
 // 追加練習の問題を選ぶ：今日まだ出ていない問題を優先し、足りなければ今日出た問題から選ぶ
@@ -142,13 +149,18 @@ function pickPracticeQuestions(count) {
 }
 
 // 今日の問題を選ぶ：復習リストの問題を先に入れ、残りをほかの問題からランダムに選ぶ
-function pickTodayQuestions(count) {
-  const allReview = shuffle(spots.filter((spot) => isInReview(spot)));
-  const reviewSpots = allReview.slice(0, Math.min(REVIEW_MAX_PER_DAY, count));
+// exclude に渡した問題（今日すでに出した問題など）は選ばない
+function pickTodayQuestions(count, exclude = []) {
+  const candidates = spots.filter((spot) => !exclude.includes(spot));
+  const reviewAlready = exclude.filter((spot) => isInReview(spot)).length;
+  const reviewMax = Math.max(0, REVIEW_MAX_PER_DAY - reviewAlready);
+
+  const allReview = shuffle(candidates.filter((spot) => isInReview(spot)));
+  const reviewSpots = allReview.slice(0, Math.min(reviewMax, count));
 
   // 残りは、復習リストに入っていない問題から選ぶ
   // （それでも足りないときだけ、残りの復習問題で補う）
-  const notReview = shuffle(spots.filter((spot) => !isInReview(spot)));
+  const notReview = shuffle(candidates.filter((spot) => !isInReview(spot)));
   const leftoverReview = allReview.slice(reviewSpots.length);
   const otherSpots = [...notReview, ...leftoverReview].slice(0, count - reviewSpots.length);
 
@@ -206,14 +218,29 @@ function recordAnswer(spot, isCorrect) {
   saveRecord();
 }
 
-// 画面上の「連続・今日の正解・正答率」を更新する
+// 通算の正答率（ノルマと練習を合わせた全回答）を「78%」の形で返す
+function overallRateText() {
+  return record.totalAnswered === 0
+    ? "—"
+    : `${Math.round((record.totalCorrect / record.totalAnswered) * 100)}%`;
+}
+
+// ノルマを今日もう終えたか
+function isDailyDone() {
+  return record.today.answered >= order.length;
+}
+
+// 画面上の記録欄を更新する（ノルマ中は「今日の正解」、追加練習中は「練習の正解」）
 function updateStats() {
   streakEl.textContent = `${currentStreak()}日`;
-  todayEl.textContent = `${record.today ? record.today.correct : 0} / ${order.length}`;
-  rateEl.textContent =
-    record.totalAnswered === 0
-      ? "—"
-      : `${Math.round((record.totalCorrect / record.totalAnswered) * 100)}%`;
+  if (practice) {
+    todayLabelEl.textContent = "練習の正解";
+    todayEl.textContent = `${practice.correct} / ${practice.questions.length}`;
+  } else {
+    todayLabelEl.textContent = "今日の正解";
+    todayEl.textContent = `${record.today ? record.today.correct : 0} / ${order.length}`;
+  }
+  rateEl.textContent = overallRateText();
 }
 
 // ---------------------------------------------
@@ -317,11 +344,80 @@ function checkAnswer(clickedButton, spot) {
   resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
+// ---------------------------------------------
+// 画面の切り替え（スタート画面・クイズ・完了画面）
+// ---------------------------------------------
+
+// どの画面を出すかを切り替える（"start" / "quiz" / "done"）
+function showScreen(name) {
+  startEl.hidden = name !== "start";
+  statsEl.hidden = name === "start";
+  quizAreaEl.hidden = name !== "quiz";
+  messageEl.hidden = name !== "done";
+  if (name !== "quiz") progressEl.textContent = "";
+  window.scrollTo({ top: 0 });
+}
+
+// スタート画面を出す
+function showStart() {
+  // クイズの途中で戻ってきたときは、追加練習をやめる（答えた分の記録は保存済み）
+  practice = null;
+  lastPractice = null;
+
+  // 日付が変わっていたら、新しい日の問題を用意する
+  if (record.today.date !== todayString()) prepareToday();
+  current = Math.min(record.today.answered, order.length);
+
+  document.getElementById("start-lead").textContent =
+    `日本の世界遺産${spots.length}件を写真で当てる4択クイズ。英語の解説つき。`;
+  document.getElementById("start-streak").textContent = `${currentStreak()}日`;
+  document.getElementById("start-rate").textContent = overallRateText();
+
+  const statusEl = document.getElementById("start-status");
+  if (isDailyDone()) {
+    statusEl.textContent = "🎉 今日のノルマ完了";
+    statusEl.className = "start-status done";
+    startButton.textContent = `${PRACTICE_COUNT}問練習する`;
+  } else {
+    statusEl.textContent =
+      current === 0 ? "" : `今日は ${current} / ${order.length} 問まで解きました。続きから始めます。`;
+    statusEl.className = "start-status";
+    startButton.textContent = `今日の${order.length}問をはじめる`;
+  }
+
+  const reviewEl = document.getElementById("start-review");
+  reviewEl.textContent = `復習 ${record.reviewList.length} 問あり`;
+  reviewEl.hidden = record.reviewList.length === 0;
+
+  showScreen("start");
+}
+
+// 今日のノルマを始める（途中までやっていれば続きから）
+function startDaily() {
+  practice = null;
+  current = Math.min(record.today.answered, order.length);
+  updateStats();
+  showScreen("quiz");
+  showQuestion();
+}
+
+// 追加練習を始める：PRACTICE_COUNT 問出題する
+function startPractice() {
+  const questions = pickPracticeQuestions(Math.min(PRACTICE_COUNT, spots.length));
+  record.today.practiced.push(...questions.map((spot) => spot.name));
+  saveRecord();
+
+  practice = { questions, index: 0, correct: 0 };
+  updateStats();
+  showScreen("quiz");
+  showQuestion();
+}
+
 // 「次の問題へ」ボタン
 nextButton.addEventListener("click", () => {
-  // 解いている途中で日付が変わっていたら、新しい日の問題を始める
+  // 解いている途中で日付が変わっていたら、スタート画面に戻って新しい日の問題を用意する
   if (record.today.date !== todayString()) {
-    startToday();
+    showStart();
     return;
   }
 
@@ -347,24 +443,24 @@ nextButton.addEventListener("click", () => {
   }
 });
 
-// 「もう10問練習する」ボタン：追加で PRACTICE_COUNT 問出題する
-function startPractice() {
-  const questions = pickPracticeQuestions(Math.min(PRACTICE_COUNT, spots.length));
-  record.today.practiced.push(...questions.map((spot) => spot.name));
-  saveRecord();
+// スタート画面の大きなボタン（ノルマ前は「今日の10問をはじめる」、完了後は「10問練習する」）
+startButton.addEventListener("click", () => {
+  if (isDailyDone()) {
+    startPractice();
+  } else {
+    startDaily();
+  }
+});
 
-  practice = { questions, index: 0, correct: 0 };
-  quizAreaEl.hidden = false;
-  messageEl.hidden = true;
-  showQuestion();
-  window.scrollTo({ top: 0 });
-}
+// 左上の「観光地クイズ」：いつでもスタート画面に戻る
+homeButton.addEventListener("click", () => {
+  if (spots.length > 0) showStart();
+});
 
-// 今日の問題が終わったら「今日のノルマ完了」を表示する
+// ノルマや追加練習が終わったら完了画面を表示する
 function showDailyDone() {
-  quizAreaEl.hidden = true;
-  progressEl.textContent = "";
-  messageEl.hidden = false;
+  updateStats();
+  showScreen("done");
   messageEl.innerHTML = "";
 
   const title = document.createElement("p");
@@ -401,28 +497,12 @@ function showDailyDone() {
   const note = document.createElement("p");
   note.className = "done-note";
   note.textContent =
-    "追加練習の結果は、正答率と復習リストに反映されます（連続日数は1日1回だけ数えます）。";
+    "追加練習の結果は、通算の正答率と復習リストに反映されます（連続日数は1日1回だけ数えます）。";
 
   messageEl.append(review, practiceButton, note);
 }
 
-// 今日の分を始める（途中までやっていれば続きから）
-function startToday() {
-  practice = null;
-  lastPractice = null;
-  prepareToday();
-  updateStats();
-
-  if (current >= order.length) {
-    showDailyDone();
-  } else {
-    quizAreaEl.hidden = false;
-    messageEl.hidden = true;
-    showQuestion();
-  }
-}
-
-// 最初に問題データ（JSON）を読み込む
+// 最初に問題データ（JSON）を読み込み、スタート画面を出す
 async function loadData() {
   record = loadRecord();
   try {
@@ -430,11 +510,12 @@ async function loadData() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     spots = data.spots;
-    startToday();
+    prepareToday();
+    showStart();
   } catch (error) {
     console.error(error);
-    quizAreaEl.hidden = true;
-    messageEl.hidden = false;
+    showScreen("done");
+    statsEl.hidden = true;
     messageEl.textContent =
       "問題データを読み込めませんでした。index.html を直接ダブルクリックで開いた場合は、" +
       "ローカルサーバーを使って開いてください（README.md を参照）。";
