@@ -35,6 +35,49 @@ h1 {
   color: #666;
 }
 
+/* ===== 学習の記録（連続日数・今日の正解・正答率） ===== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.stats li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  border-radius: 8px;
+  background: #fff;
+  text-align: center;
+}
+
+.stats-label {
+  font-size: 0.75rem;
+  color: #777;
+}
+
+.stats-value {
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+/* ===== ノルマ完了 ===== */
+.done-title {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+  color: #2e8b57;
+}
+
+.done-note {
+  margin: 8px 0 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
 /* ===== 写真 ===== */
 .photo {
   margin: 0;

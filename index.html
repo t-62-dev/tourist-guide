@@ -13,31 +13,42 @@
       <p id="progress" class="progress"></p>
     </header>
 
-    <figure class="photo">
-      <img id="photo" src="" alt="観光地の写真">
-      <figcaption id="credit" class="credit"></figcaption>
-    </figure>
+    <!-- 学習の記録（ブラウザの中に保存） -->
+    <ul class="stats">
+      <li><span class="stats-label">連続</span><span id="stat-streak" class="stats-value">0日</span></li>
+      <li><span class="stats-label">今日の正解</span><span id="stat-today" class="stats-value">0 / 5</span></li>
+      <li><span class="stats-label">これまでの正答率</span><span id="stat-rate" class="stats-value">—</span></li>
+    </ul>
 
-    <p class="question">この観光地の名前は？</p>
+    <!-- 問題を解く部分（ノルマ完了後は隠す） -->
+    <div id="quiz-area">
+      <figure class="photo">
+        <img id="photo" src="" alt="観光地の写真">
+        <figcaption id="credit" class="credit"></figcaption>
+      </figure>
 
-    <div id="choices" class="choices"></div>
+      <p class="question">この観光地の名前は？</p>
 
-    <section id="result" class="result" hidden>
-      <p id="judge" class="judge"></p>
-      <dl class="info">
-        <dt>名前</dt><dd id="info-name"></dd>
-        <dt>都道府県</dt><dd id="info-prefecture"></dd>
-        <dt>分類</dt><dd id="info-category"></dd>
-      </dl>
-      <p id="info-description" class="description"></p>
-      <div id="english" class="english" hidden>
-        <h2 class="english-heading">English</h2>
-        <p id="info-description-en" class="description-en" lang="en"></p>
-      </div>
-      <button id="next" class="next-button" type="button">次の問題へ</button>
-    </section>
+      <div id="choices" class="choices"></div>
 
-    <p id="message" class="message" hidden></p>
+      <section id="result" class="result" hidden>
+        <p id="judge" class="judge"></p>
+        <dl class="info">
+          <dt>名前</dt><dd id="info-name"></dd>
+          <dt>都道府県</dt><dd id="info-prefecture"></dd>
+          <dt>分類</dt><dd id="info-category"></dd>
+        </dl>
+        <p id="info-description" class="description"></p>
+        <div id="english" class="english" hidden>
+          <h2 class="english-heading">English</h2>
+          <p id="info-description-en" class="description-en" lang="en"></p>
+        </div>
+        <button id="next" class="next-button" type="button">次の問題へ</button>
+      </section>
+    </div>
+
+    <!-- ノルマ完了やエラーのお知らせ -->
+    <div id="message" class="message" hidden></div>
   </main>
 
   <script src="app.js"></script>

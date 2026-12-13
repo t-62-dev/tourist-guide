@@ -1,11 +1,15 @@
 // =============================================
 // 観光地クイズ（写真を見て名前を4択で当てる）
+// ・1日5問のノルマ制
+// ・連続日数、今日の正解数、これまでの正答率をブラウザの中に記録する
 // =============================================
 
 // 設定
 const DATA_FILE = "data/spots.json"; // 問題データの場所
 const IMAGE_FOLDER = "images/";       // 写真を入れるフォルダ
 const CHOICE_COUNT = 4;               // 選択肢の数（4択）
+const DAILY_COUNT = 5;                // 1日に出題する問題数
+const STORAGE_KEY = "touristQuiz.record"; // ブラウザに記録を保存するときの名前
 
 // 画面の部品を取り出しておく
 const photoEl = document.getElementById("photo");
@@ -16,12 +20,142 @@ const resultEl = document.getElementById("result");
 const judgeEl = document.getElementById("judge");
 const nextButton = document.getElementById("next");
 const messageEl = document.getElementById("message");
+const quizAreaEl = document.getElementById("quiz-area");
+const streakEl = document.getElementById("stat-streak");
+const todayEl = document.getElementById("stat-today");
+const rateEl = document.getElementById("stat-rate");
 
 // クイズの状態
-let spots = [];         // 全問題
-let order = [];         // 出題する順番
-let current = 0;        // 今何問目か（0から数える）
-let score = 0;          // 正解数
+let spots = [];    // 全問題
+let order = [];    // 今日出題する問題（5問）
+let current = 0;   // 今何問目か（0から数える）
+let record;        // ブラウザに保存する学習の記録
+
+// ---------------------------------------------
+// 日付の計算
+// ---------------------------------------------
+
+// 日付を「2026-12-13」の形の文字列にする（パソコンの時計の日付を使う）
+function formatDate(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function todayString() {
+  return formatDate(new Date());
+}
+
+function yesterdayString() {
+  const date = new Date();
+  date.setDate(date.getDate() - 1);
+  return formatDate(date);
+}
+
+// ---------------------------------------------
+// 学習の記録（ブラウザの localStorage に保存）
+// ---------------------------------------------
+
+function emptyRecord() {
+  return {
+    lastDoneDate: null, // 最後にノルマを完了した日
+    streak: 0,          // 連続日数
+    totalAnswered: 0,   // これまでに答えた問題数
+    totalCorrect: 0,    // これまでに正解した問題数
+    today: null,        // 今日の進み具合
+  };
+}
+
+function loadRecord() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return saved ? { ...emptyRecord(), ...saved } : emptyRecord();
+  } catch (error) {
+    return emptyRecord(); // 読めないときは新しく始める
+  }
+}
+
+function saveRecord() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+  } catch (error) {
+    // 保存できない設定のブラウザでも、クイズ自体は動くようにする
+    console.warn("記録を保存できませんでした", error);
+  }
+}
+
+// 画面に出す連続日数。最後に完了したのが今日か昨日なら続いている。それより前なら0日
+function currentStreak() {
+  if (record.lastDoneDate === todayString() || record.lastDoneDate === yesterdayString()) {
+    return record.streak;
+  }
+  return 0;
+}
+
+// 今日の分の問題を用意する（日付が変わっていたら新しく5問選ぶ）
+function prepareToday() {
+  const today = todayString();
+  const count = Math.min(DAILY_COUNT, spots.length);
+
+  if (record.today && record.today.date === today) {
+    // 今日すでに始めている：同じ問題の続きから
+    order = record.today.questions
+      .map((name) => spots.find((spot) => spot.name === name))
+      .filter(Boolean);
+  }
+
+  if (!record.today || record.today.date !== today || order.length !== count) {
+    // 新しい日（または問題データが変わった）：5問をランダムに選ぶ
+    order = shuffle(spots).slice(0, count);
+    record.today = {
+      date: today,
+      questions: order.map((spot) => spot.name),
+      answered: record.today && record.today.date === today ? record.today.answered : 0,
+      correct: record.today && record.today.date === today ? record.today.correct : 0,
+    };
+    saveRecord();
+  }
+
+  current = record.today.answered;
+}
+
+// 1問答えるたびに記録する
+function recordAnswer(isCorrect) {
+  record.today.answered++;
+  record.totalAnswered++;
+  if (isCorrect) {
+    record.today.correct++;
+    record.totalCorrect++;
+  }
+
+  // 今日の5問目を答えたら「ノルマ完了」として連続日数を更新する
+  if (record.today.answered === order.length) {
+    const today = todayString();
+    if (record.lastDoneDate === yesterdayString()) {
+      record.streak++;          // 昨日も完了していた → 1日のばす
+    } else if (record.lastDoneDate !== today) {
+      record.streak = 1;        // 1日以上空いた（または初めて） → 1日目から
+    }
+    record.lastDoneDate = today;
+  }
+
+  saveRecord();
+}
+
+// 画面上の「連続・今日の正解・正答率」を更新する
+function updateStats() {
+  streakEl.textContent = `${currentStreak()}日`;
+  todayEl.textContent = `${record.today ? record.today.correct : 0} / ${order.length}`;
+  rateEl.textContent =
+    record.totalAnswered === 0
+      ? "—"
+      : `${Math.round((record.totalCorrect / record.totalAnswered) * 100)}%`;
+}
+
+// ---------------------------------------------
+// クイズ本体
+// ---------------------------------------------
 
 // 配列の順番をランダムに並べ替えた「新しい配列」を返す
 function shuffle(array) {
@@ -48,7 +182,7 @@ function makeChoices(answer) {
 function showQuestion() {
   const spot = order[current];
 
-  progressEl.textContent = `${current + 1} / ${order.length} 問目`;
+  progressEl.textContent = `今日の ${current + 1} / ${order.length} 問目`;
   photoEl.src = IMAGE_FOLDER + spot.image;
   photoEl.alt = "観光地の写真（名前を当ててください）";
   creditEl.textContent = `出典：${spot.imageSource}／ライセンス：${spot.license}`;
@@ -69,7 +203,8 @@ function showQuestion() {
 // ボタンが押されたら答え合わせをする
 function checkAnswer(clickedButton, spot) {
   const isCorrect = clickedButton.textContent === spot.name;
-  if (isCorrect) score++;
+  recordAnswer(isCorrect);
+  updateStats();
 
   // すべてのボタンを押せなくして、正解のボタンに色をつける
   for (const button of choicesEl.querySelectorAll("button")) {
@@ -92,63 +227,77 @@ function checkAnswer(clickedButton, spot) {
   document.getElementById("english").hidden = englishText === "";
 
   const isLast = current === order.length - 1;
-  nextButton.textContent = isLast ? "結果を見る" : "次の問題へ";
+  nextButton.textContent = isLast ? "今日の結果を見る" : "次の問題へ";
   resultEl.hidden = false;
   resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 // 「次の問題へ」ボタン
 nextButton.addEventListener("click", () => {
+  // 解いている途中で日付が変わっていたら、新しい日の5問を始める
+  if (record.today.date !== todayString()) {
+    startToday();
+    return;
+  }
+
   current++;
   if (current < order.length) {
     showQuestion();
   } else {
-    showFinalResult();
+    showDailyDone();
   }
 });
 
-// 全問終わったら成績を表示する
-function showFinalResult() {
+// 今日の5問が終わったら「今日のノルマ完了」を表示する
+function showDailyDone() {
+  quizAreaEl.hidden = true;
   progressEl.textContent = "";
-  choicesEl.innerHTML = "";
-  resultEl.hidden = true;
-  photoEl.removeAttribute("src");
-  creditEl.textContent = "";
-
-  judgeEl.className = "judge";
-  judgeEl.textContent = "";
   messageEl.hidden = false;
   messageEl.innerHTML = "";
 
-  const text = document.createElement("p");
-  text.textContent = `お疲れさまでした！ ${order.length} 問中 ${score} 問正解です。`;
-  const again = document.createElement("button");
-  again.type = "button";
-  again.className = "next-button";
-  again.textContent = "もう一度挑戦する";
-  again.addEventListener("click", startQuiz);
-  messageEl.append(text, again);
+  const title = document.createElement("p");
+  title.className = "done-title";
+  title.textContent = "🎉 今日のノルマ完了！";
+
+  const score = document.createElement("p");
+  score.textContent = `今日は ${order.length} 問中 ${record.today.correct} 問正解でした。`;
+
+  const streak = document.createElement("p");
+  streak.textContent = `${currentStreak()}日連続で達成中です。`;
+
+  const note = document.createElement("p");
+  note.className = "done-note";
+  note.textContent = "また明日、新しい5問に挑戦しましょう。";
+
+  messageEl.append(title, score, streak, note);
 }
 
-// クイズを最初から始める（問題の順番は毎回ランダム）
-function startQuiz() {
-  order = shuffle(spots);
-  current = 0;
-  score = 0;
-  messageEl.hidden = true;
-  showQuestion();
+// 今日の分を始める（途中までやっていれば続きから）
+function startToday() {
+  prepareToday();
+  updateStats();
+
+  if (current >= order.length) {
+    showDailyDone();
+  } else {
+    quizAreaEl.hidden = false;
+    messageEl.hidden = true;
+    showQuestion();
+  }
 }
 
 // 最初に問題データ（JSON）を読み込む
 async function loadData() {
+  record = loadRecord();
   try {
     const response = await fetch(DATA_FILE);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     spots = data.spots;
-    startQuiz();
+    startToday();
   } catch (error) {
     console.error(error);
+    quizAreaEl.hidden = true;
     messageEl.hidden = false;
     messageEl.textContent =
       "問題データを読み込めませんでした。index.html を直接ダブルクリックで開いた場合は、" +
