@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>写真の出典・ライセンス一覧｜日本の世界遺産クイズ</title>
+  <meta name="description" content="日本の世界遺産クイズで使っている写真の作者とライセンスの一覧">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="quiz">
+    <header class="quiz-header">
+      <h1><a class="home-link" href="./">日本の世界遺産クイズ</a></h1>
+    </header>
+
+    <section class="credits">
+      <h2 class="credits-title">写真の出典・ライセンス一覧</h2>
+      <p class="credits-lead">
+        このクイズの写真は、すべて Wikimedia Commons で公開されている写真を、
+        幅1280ピクセルほどに縮小して使っています。
+        作者名を押すと、元の写真のページ（ライセンスの詳しい内容）を開けます。
+      </p>
+
+      <!-- 一覧は data/spots.json から自動で作る（問題を増やすと、ここにも自動で増える） -->
+      <ol id="credits-list" class="credits-list"></ol>
+
+      <p class="credits-lead">
+        ※ noteなどでURLを共有したときに出る画像は、姫路城の写真（Reggaeman・パブリックドメイン）を横長に切り抜いたものです。
+      </p>
+      <p class="credits-back"><a href="./">← クイズに戻る</a></p>
+    </section>
+  </main>
+
+  <script src="credits.js"></script>
+</body>
+</html>

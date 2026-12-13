@@ -3,6 +3,8 @@
 
 日本の世界遺産の写真を見て、名前を4択で当てるWebアプリです（HTML・CSS・JavaScriptのみ）。
 
+公開URL（GitHub Pages）：https://t-62-dev.github.io/tourist-guide/
+
 ## ファイル構成
 
 | ファイル | 役割 |
@@ -10,8 +12,9 @@
 | `index.html` | 画面の骨組み（写真・ボタン・解説欄の置き場所） |
 | `style.css` | 見た目（色・大きさ・スマホ対応） |
 | `app.js` | クイズの動き（問題の読み込み、選択肢づくり、答え合わせ） |
+| `credits.html` / `credits.js` | 写真の出典・ライセンス一覧ページ（`data/spots.json` から自動で作る） |
 | `data/spots.json` | 問題データ |
-| `images/` | 写真を入れるフォルダ |
+| `images/` | 写真を入れるフォルダ（`og-image.jpg` はURLを共有したときのカード用の画像。姫路城の写真を1200×630に切り抜いたもの） |
 | `local-server.js` | 自分のパソコンで確認するときだけ使うサーバー |
 
 ## 自分のパソコンで動かす
