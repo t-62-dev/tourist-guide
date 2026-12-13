@@ -425,7 +425,7 @@ function showStart() {
   ensureToday();
 
   document.getElementById("start-lead").textContent =
-    `日本の世界遺産・城・寺社・自然・温泉と町並み${spots.length}件を写真で当てる4択クイズ。英語の解説つき。`;
+    `世界遺産・城・寺社・自然・温泉など日本の観光地${spots.length}か所を写真で当てる4択クイズ。英語の解説つき`;
   renderModeButtons();
   document.getElementById("start-streak").textContent = `${currentStreak()}日`;
   document.getElementById("start-rate").textContent = overallRateText();
