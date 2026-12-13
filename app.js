@@ -614,3 +614,10 @@ async function loadData() {
 }
 
 loadData();
+
+// ホーム画面に追加したとき、電波がなくても使えるようにする（sw.js を参照）
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch((error) => console.error(error));
+  });
+}

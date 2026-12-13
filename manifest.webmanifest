@@ -1,0 +1,16 @@
+{
+  "name": "日本の観光地クイズ",
+  "short_name": "観光地クイズ",
+  "description": "世界遺産・城・寺社・自然・温泉など日本の観光地100か所を写真で当てる4択クイズ。英語の解説つき",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
