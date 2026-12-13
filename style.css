@@ -112,6 +112,58 @@ h1 {
   font-size: 0.9rem;
 }
 
+/* 出題の種類（モード）のボタン。スマホでは3列×2段 */
+.mode-select {
+  margin: 0 0 16px;
+  padding: 0;
+  border: none;
+}
+
+.mode-title {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  color: #777;
+}
+
+.mode-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.mode-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 6px 2px;
+  border: 2px solid #c9c2b2;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.mode-button:hover {
+  border-color: #8a7f68;
+}
+
+.mode-button[aria-pressed="true"] {
+  border-color: #3b5b8a;
+  background: #3b5b8a;
+  color: #fff;
+  font-weight: bold;
+}
+
+.mode-count {
+  font-size: 0.7rem;
+  font-weight: normal;
+  opacity: 0.75;
+}
+
 .start-button {
   display: block;
   width: 100%;

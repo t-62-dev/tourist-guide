@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>日本の世界遺産クイズ｜通訳案内士試験の勉強用</title>
-  <meta name="description" content="日本の世界遺産27件を写真で当てる4択クイズ。英語の解説つき">
+  <meta name="description" content="日本の世界遺産・城・寺社・自然・温泉と町並み100件を写真で当てる4択クイズ。英語の解説つき">
 
   <!-- OGP：noteやSNSにURLを貼ったときのカード表示（画像のURLは公開先の住所で書く） -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="日本の世界遺産クイズ">
   <meta property="og:title" content="日本の世界遺産クイズ｜通訳案内士試験の勉強用">
-  <meta property="og:description" content="日本の世界遺産27件を写真で当てる4択クイズ。英語の解説つき">
+  <meta property="og:description" content="日本の世界遺産・城・寺社・自然・温泉と町並み100件を写真で当てる4択クイズ。英語の解説つき">
   <meta property="og:url" content="https://t-62-dev.github.io/tourist-guide/">
   <meta property="og:image" content="https://t-62-dev.github.io/tourist-guide/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 
     <!-- スタート画面 -->
     <section id="start" class="start" hidden>
-      <p id="start-lead" class="start-lead">日本の世界遺産を写真で当てる4択クイズ。英語の解説つき。</p>
+      <p id="start-lead" class="start-lead">日本の観光地を写真で当てる4択クイズ。英語の解説つき。</p>
 
       <div class="start-stats">
         <div class="start-stat">
@@ -43,6 +43,12 @@
           <span id="start-rate" class="start-value">—</span>
           <span class="stats-note">ノルマ＋練習の全回答</span>
         </div>
+      </div>
+
+      <!-- 出題の種類（モード）。ボタンは app.js で作る -->
+      <div class="mode-select">
+        <p class="mode-title">出題の種類</p>
+        <div id="mode-list" class="mode-list" role="group" aria-label="出題の種類"></div>
       </div>
 
       <p id="start-status" class="start-status"></p>
@@ -65,11 +71,11 @@
     <!-- 問題を解く部分（ノルマ完了後は隠す） -->
     <div id="quiz-area" hidden>
       <figure class="photo">
-        <img id="photo" src="" alt="世界遺産の写真">
+        <img id="photo" src="" alt="問題の写真">
         <figcaption id="credit" class="credit"></figcaption>
       </figure>
 
-      <p class="question">この世界遺産の名前は？</p>
+      <p id="question" class="question">この世界遺産の名前は？</p>
 
       <div id="choices" class="choices"></div>
 

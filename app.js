@@ -1,5 +1,6 @@
 // =============================================
 // 日本の世界遺産クイズ（写真を見て名前を4択で当てる）
+// ・スタート画面で出題の種類（モード）を選べる。記録はモードに関係なく共通
 // ・1日10問のノルマ制
 // ・連続日数、今日の正解数、通算の正答率をブラウザの中に記録する
 // ・開くとスタート画面。左上の「日本の世界遺産クイズ」でいつでもスタート画面に戻れる
@@ -13,6 +14,17 @@ const DAILY_COUNT = 10;               // 1日に出題する問題数
 const REVIEW_MAX_PER_DAY = 5;         // 1日の問題のうち、復習問題を最大何問入れるか
 const PRACTICE_COUNT = 10;            // 「もう10問練習する」で出題する問題数
 const STORAGE_KEY = "touristQuiz.record"; // ブラウザに記録を保存するときの名前
+
+// 出題の種類（モード）。id は data/spots.json の "mode" と同じ文字
+// question はクイズ中に写真の下に出す問いかけ
+const MODES = [
+  { id: "all", label: "すべて" },
+  { id: "heritage", label: "世界遺産", question: "この世界遺産の名前は？" },
+  { id: "castle", label: "城", question: "この城の名前は？" },
+  { id: "temple", label: "寺社", question: "この寺社の名前は？" },
+  { id: "nature", label: "自然・名勝", question: "この場所の名前は？" },
+  { id: "town", label: "温泉・町並み", question: "この温泉地・町並みの名前は？" },
+];
 
 // 画面の部品を取り出しておく
 const photoEl = document.getElementById("photo");
@@ -32,6 +44,8 @@ const rateEl = document.getElementById("stat-rate");
 const startEl = document.getElementById("start");
 const startButton = document.getElementById("start-button");
 const homeButton = document.getElementById("home-button");
+const modeListEl = document.getElementById("mode-list");
+const questionEl = document.getElementById("question");
 
 // クイズの状態
 let spots = [];    // 全問題
@@ -75,6 +89,7 @@ function emptyRecord() {
     totalCorrect: 0,    // これまでに正解した問題数
     reviewList: [],     // 間違えた問題（観光地の名前）。正解するまで残る
     today: null,        // 今日の進み具合
+    mode: "all",        // 最後に選んだ出題の種類（初めては「すべて」）
   };
 }
 
@@ -104,54 +119,91 @@ function currentStreak() {
   return 0;
 }
 
-// 今日の分の問題を用意する（日付が変わっていたら新しく DAILY_COUNT 問選ぶ）
-function prepareToday() {
-  const today = todayString();
-  const count = Math.min(DAILY_COUNT, spots.length);
+// 1日のノルマの問題数
+function dailyTarget() {
+  return Math.min(DAILY_COUNT, spots.length);
+}
 
-  if (!record.today || record.today.date !== today) {
-    // 新しい日：問題を選ぶ
-    order = pickTodayQuestions(count);
+// ---------------------------------------------
+// 出題の種類（モード）
+// ---------------------------------------------
+
+function findMode(id) {
+  return MODES.find((m) => m.id === id) || MODES[0];
+}
+
+// そのモードで出題する問題の一覧（「すべて」なら全問題）
+function spotsInMode(modeId) {
+  return modeId === "all" ? spots : spots.filter((spot) => spot.mode === modeId);
+}
+
+// 今選んでいるモード（記録に保存してあるもの。知らない値なら「すべて」）
+function currentMode() {
+  return findMode(record.mode).id;
+}
+
+// ---------------------------------------------
+// 今日の問題
+// ---------------------------------------------
+
+// 日付が変わっていたら、今日の記録を新しくする（問題は「はじめる」を押したときに選ぶ）
+function ensureToday() {
+  if (!record.today || record.today.date !== todayString()) {
     record.today = {
-      date: today,
-      questions: order.map((spot) => spot.name),
+      date: todayString(),
+      questions: [], // 今日のノルマの問題（観光地の名前）
+      mode: null,    // 今日のノルマの問題を選んだときのモード
       answered: 0,
       correct: 0,
       practiced: [],
     };
     saveRecord();
-  } else {
-    // 今日すでに始めている：同じ問題の続きから（問題データから消えた名前は除く）
-    order = record.today.questions
-      .map((name) => spots.find((spot) => spot.name === name))
-      .filter(Boolean);
-
-    // 今日の問題が DAILY_COUNT 問より少ないとき（例：ノルマを5問から10問に変えた日）は、
-    // 答えた分はそのまま数え、足りない分だけ問題を足す
-    if (order.length < count) {
-      const extra = pickTodayQuestions(count - order.length, order);
-      order = [...order, ...extra];
-      record.today.questions = order.map((spot) => spot.name);
-      saveRecord();
-    }
   }
-
   if (!record.today.practiced) record.today.practiced = []; // 古い記録への対応
+
+  // 保存してある名前から問題を取り出す（問題データから消えた名前は除く）
+  order = record.today.questions
+    .map((name) => spots.find((spot) => spot.name === name))
+    .filter(Boolean);
   current = Math.min(record.today.answered, order.length);
 }
 
-// 追加練習の問題を選ぶ：今日まだ出ていない問題を優先し、足りなければ今日出た問題から選ぶ
-function pickPracticeQuestions(count) {
+// 「はじめる」を押したとき、選んだモードで今日のノルマの問題をそろえる。
+// ・答えた分はそのまま数える（モードを変えても、今日の10問は共通）
+// ・まだ答えていない分は、選んだモードと違えば選び直す
+function prepareDaily(modeId) {
+  const target = dailyTarget();
+  const answered = Math.min(record.today.answered, order.length);
+  if (record.today.answered >= target) return; // 今日のノルマは完了済み
+
+  const done = order.slice(0, answered);
+  const rest = order.slice(answered);
+  const savedMode = record.today.mode || "all"; // モードがなかったころの記録は「すべて」とみなす
+  const keep = savedMode === modeId ? rest : [];
+  if (keep.length === rest.length && order.length >= target) return; // そのまま続きから
+
+  const extra = pickTodayQuestions(modeId, target - done.length - keep.length, [...done, ...keep]);
+  order = [...done, ...keep, ...extra];
+  record.today.questions = order.map((spot) => spot.name);
+  record.today.mode = modeId;
+  current = answered;
+  saveRecord();
+}
+
+// 追加練習の問題を選ぶ：選んだモードの中から、今日まだ出ていない問題を優先し、
+// 足りなければ今日出た問題から選ぶ
+function pickPracticeQuestions(modeId, count) {
   const seenToday = [...record.today.questions, ...record.today.practiced];
-  const notSeen = shuffle(spots.filter((spot) => !seenToday.includes(spot.name)));
-  const seen = shuffle(spots.filter((spot) => seenToday.includes(spot.name)));
+  const pool = spotsInMode(modeId);
+  const notSeen = shuffle(pool.filter((spot) => !seenToday.includes(spot.name)));
+  const seen = shuffle(pool.filter((spot) => seenToday.includes(spot.name)));
   return [...notSeen, ...seen].slice(0, count);
 }
 
-// 今日の問題を選ぶ：復習リストの問題を先に入れ、残りをほかの問題からランダムに選ぶ
+// 今日の問題を選ぶ：選んだモードの中から、復習リストの問題を先に入れ、残りをほかの問題からランダムに選ぶ
 // exclude に渡した問題（今日すでに出した問題など）は選ばない
-function pickTodayQuestions(count, exclude = []) {
-  const candidates = spots.filter((spot) => !exclude.includes(spot));
+function pickTodayQuestions(modeId, count, exclude = []) {
+  const candidates = spotsInMode(modeId).filter((spot) => !exclude.includes(spot));
   const reviewAlready = exclude.filter((spot) => isInReview(spot)).length;
   const reviewMax = Math.max(0, REVIEW_MAX_PER_DAY - reviewAlready);
 
@@ -227,7 +279,7 @@ function overallRateText() {
 
 // ノルマを今日もう終えたか
 function isDailyDone() {
-  return record.today.answered >= order.length;
+  return record.today.answered >= dailyTarget();
 }
 
 // 画面上の記録欄を更新する（ノルマ中は「今日の正解」、追加練習中は「練習の正解」）
@@ -238,7 +290,7 @@ function updateStats() {
     todayEl.textContent = `${practice.correct} / ${practice.questions.length}`;
   } else {
     todayLabelEl.textContent = "今日の正解";
-    todayEl.textContent = `${record.today ? record.today.correct : 0} / ${order.length}`;
+    todayEl.textContent = `${record.today ? record.today.correct : 0} / ${dailyTarget()}`;
   }
   rateEl.textContent = overallRateText();
 }
@@ -259,11 +311,14 @@ function shuffle(array) {
 
 // 正解の観光地に対して、4つの選択肢（正解1＋不正解3）を作る
 function makeChoices(answer) {
-  // データの中のほかの観光地名から、不正解を3つ選ぶ
-  const otherNames = spots
-    .map((spot) => spot.name)
-    .filter((name) => name !== answer.name);
-  const wrongNames = shuffle(otherNames).slice(0, CHOICE_COUNT - 1);
+  // 不正解の3つは、なるべく正解と同じモードの問題から選ぶ（城の問題なら選択肢も城）。
+  // 同じモードの問題が足りないときだけ、ほかのモードから補う
+  const others = spots.filter((spot) => spot.name !== answer.name);
+  const sameMode = shuffle(others.filter((spot) => spot.mode === answer.mode));
+  const otherMode = shuffle(others.filter((spot) => spot.mode !== answer.mode));
+  const wrongNames = [...sameMode, ...otherMode]
+    .slice(0, CHOICE_COUNT - 1)
+    .map((spot) => spot.name);
 
   return shuffle([answer.name, ...wrongNames]);
 }
@@ -285,9 +340,11 @@ function showQuestion() {
 
   const label = practice ? "練習" : "今日の";
   const reviewMark = isInReview(spot) ? "（復習）" : "";
-  progressEl.textContent = `${label} ${index + 1} / ${questions.length} 問目${reviewMark}`;
+  const modeLabel = currentMode() === "all" ? "" : `${findMode(currentMode()).label}｜`;
+  progressEl.textContent = `${modeLabel}${label} ${index + 1} / ${questions.length} 問目${reviewMark}`;
   photoEl.src = IMAGE_FOLDER + spot.image;
-  photoEl.alt = "世界遺産の写真（名前を当ててください）";
+  photoEl.alt = "問題の写真（名前を当ててください）";
+  questionEl.textContent = findMode(spot.mode).question || "この場所の名前は？";
   creditEl.textContent = `出典：${spot.imageSource}／ライセンス：${spot.license}`;
 
   resultEl.hidden = true;
@@ -364,12 +421,12 @@ function showStart() {
   practice = null;
   lastPractice = null;
 
-  // 日付が変わっていたら、新しい日の問題を用意する
-  if (record.today.date !== todayString()) prepareToday();
-  current = Math.min(record.today.answered, order.length);
+  // 日付が変わっていたら、今日の記録を新しくする
+  ensureToday();
 
   document.getElementById("start-lead").textContent =
-    `日本の世界遺産${spots.length}件を写真で当てる4択クイズ。英語の解説つき。`;
+    `日本の世界遺産・城・寺社・自然・温泉と町並み${spots.length}件を写真で当てる4択クイズ。英語の解説つき。`;
+  renderModeButtons();
   document.getElementById("start-streak").textContent = `${currentStreak()}日`;
   document.getElementById("start-rate").textContent = overallRateText();
 
@@ -379,10 +436,19 @@ function showStart() {
     statusEl.className = "start-status done";
     startButton.textContent = `${PRACTICE_COUNT}問練習する`;
   } else {
-    statusEl.textContent =
-      current === 0 ? "" : `今日は ${current} / ${order.length} 問まで解きました。続きから始めます。`;
+    const answered = record.today.answered;
+    const target = dailyTarget();
+    const modeChanged = (record.today.mode || "all") !== currentMode();
+    if (answered === 0) {
+      statusEl.textContent = "";
+    } else if (modeChanged) {
+      statusEl.textContent =
+        `今日は ${answered} / ${target} 問まで解きました。残りの${target - answered}問を「${findMode(currentMode()).label}」から出題します。`;
+    } else {
+      statusEl.textContent = `今日は ${answered} / ${target} 問まで解きました。続きから始めます。`;
+    }
     statusEl.className = "start-status";
-    startButton.textContent = `今日の${order.length}問をはじめる`;
+    startButton.textContent = `今日の${target}問をはじめる`;
   }
 
   const reviewEl = document.getElementById("start-review");
@@ -392,9 +458,35 @@ function showStart() {
   showScreen("start");
 }
 
-// 今日のノルマを始める（途中までやっていれば続きから）
+// スタート画面に、出題の種類（モード）のボタンを並べる。押したボタンが選ばれた状態になる
+function renderModeButtons() {
+  modeListEl.innerHTML = "";
+  for (const mode of MODES) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "mode-button";
+    button.setAttribute("aria-pressed", String(mode.id === currentMode()));
+
+    const label = document.createElement("span");
+    label.textContent = mode.label;
+    const count = document.createElement("span");
+    count.className = "mode-count";
+    count.textContent = `${spotsInMode(mode.id).length}問`;
+    button.append(label, count);
+
+    button.addEventListener("click", () => {
+      record.mode = mode.id;
+      saveRecord();
+      showStart();
+    });
+    modeListEl.appendChild(button);
+  }
+}
+
+// 今日のノルマを始める（途中までやっていれば続きから。残りの問題は選んだモードから出す）
 function startDaily() {
   practice = null;
+  prepareDaily(currentMode());
   current = Math.min(record.today.answered, order.length);
   updateStats();
   showScreen("quiz");
@@ -403,7 +495,7 @@ function startDaily() {
 
 // 追加練習を始める：PRACTICE_COUNT 問出題する
 function startPractice() {
-  const questions = pickPracticeQuestions(Math.min(PRACTICE_COUNT, spots.length));
+  const questions = pickPracticeQuestions(currentMode(), PRACTICE_COUNT);
   record.today.practiced.push(...questions.map((spot) => spot.name));
   saveRecord();
 
@@ -468,7 +560,7 @@ function showDailyDone() {
   title.textContent = "🎉 今日のノルマ完了！";
 
   const score = document.createElement("p");
-  score.textContent = `今日は ${order.length} 問中 ${record.today.correct} 問正解でした。`;
+  score.textContent = `今日は ${dailyTarget()} 問中 ${record.today.correct} 問正解でした。`;
 
   const streak = document.createElement("p");
   streak.textContent = `${currentStreak()}日連続で達成中です。`;
@@ -510,7 +602,6 @@ async function loadData() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     spots = data.spots;
-    prepareToday();
     showStart();
   } catch (error) {
     console.error(error);

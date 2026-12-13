@@ -15,6 +15,9 @@ async function showCredits() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
 
+    // 見出しに件数を出す（問題を増やすと自動で増える）
+    document.querySelector(".credits-title").textContent = `写真の出典・ライセンス一覧（${data.spots.length}件）`;
+
     data.spots.forEach((spot) => {
       const { author, url } = splitSource(spot.imageSource);
 
