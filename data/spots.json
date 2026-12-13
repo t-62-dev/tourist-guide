@@ -8,7 +8,7 @@
       "descriptionEn": "Horyu-ji is a Buddhist temple in Ikaruga, Nara Prefecture, founded in the early 7th century by Prince Shotoku, a key figure in spreading Buddhism in Japan. Its Western Precinct includes the Golden Hall and the Five-storied Pagoda, which are among the oldest surviving wooden buildings in the world. The temple also holds many important Buddhist statues and treasures. In 1993, it became one of Japan's first World Heritage Sites as \"Buddhist Monuments in the Horyu-ji Area.\"",
       "image": "horyuji.jpg",
       "imageSource": "663highland / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Horyu-ji06s3200.jpg",
-      "license": "CC BY 2.5"
+      "license": "CC BY 2.5（GFDL・CC BY-SA 3.0との選択制）"
     },
     {
       "name": "姫路城",
@@ -38,7 +38,7 @@
       "descriptionEn": "Shirakawa-go in Gifu Prefecture and Gokayama in Toyama Prefecture are mountain villages known for their gassho-zukuri farmhouses. \"Gassho\" means \"praying hands,\" describing the steep thatched roofs that let heavy snow slide off. In the past, villagers used the large attic spaces for raising silkworms. The villages were registered as a World Heritage Site in 1995.",
       "image": "shirakawago.jpg",
       "imageSource": "663highland / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ogi_Shirakawa-gō,_Gifu,_Japan.jpg",
-      "license": "CC BY 2.5（GFDLとの選択制）"
+      "license": "CC BY 2.5（GFDL・CC BY-SA 3.0との選択制）"
     },
     {
       "name": "原爆ドーム",
@@ -88,7 +88,7 @@
       "descriptionEn": "Shiretoko is a peninsula in northeastern Hokkaido, often described as one of Japan's last untouched wildernesses. In winter, drift ice reaches its coast, one of the southernmost places in the Northern Hemisphere where sea ice forms. The ice supports a rich food chain that connects the sea and the land, from plankton and salmon to brown bears and Steller's sea eagles. It was registered as a Natural World Heritage Site in 2005.",
       "image": "shiretoko.jpg",
       "imageSource": "663highland / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:140829_At_Shiretoko_Goko_Lakes_Hokkaido_Japan09s3.jpg",
-      "license": "CC BY 2.5"
+      "license": "CC BY 2.5（GFDL・CC BY-SA 3.0との選択制）"
     },
     {
       "name": "富士山",
@@ -99,6 +99,176 @@
       "image": "fujisan.jpg",
       "imageSource": "Manishprabhune / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Chureito_Pagoda_and_Mount_Fuji.jpg",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "古都奈良の文化財",
+      "prefecture": "奈良県",
+      "category": "世界遺産（文化）",
+      "description": "710年から784年まで都（平城京）だった奈良の8つの資産。東大寺、興福寺、春日大社、春日山原始林、平城宮跡など。1998年に登録",
+      "descriptionEn": "Nara was Japan's capital from 710 to 784, when it was called Heijo-kyo. The site is made up of eight properties, including Todai-ji with its Great Buddha, Kofuku-ji, Kasuga Taisha Shrine and the remains of Heijo Palace. The sacred Kasugayama Primeval Forest behind Kasuga Taisha is also part of the site. They were registered as a World Heritage Site in 1998.",
+      "image": "nara.jpg",
+      "imageSource": "663highland / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Daibutsu-den_in_Todaiji_Nara01bs3200.jpg",
+      "license": "CC BY 2.5（GFDL・CC BY-SA 3.0との選択制）"
+    },
+    {
+      "name": "琉球王国のグスク及び関連遺産群",
+      "prefecture": "沖縄県",
+      "category": "世界遺産（文化）",
+      "description": "中国・日本・東南アジアとの交易で栄えた琉球王国の遺産。首里城跡などのグスク（城）と、聖地の斎場御嶽など9つの資産。2000年に登録",
+      "descriptionEn": "The Gusuku Sites and Related Properties of the Kingdom of Ryukyu are nine sites in Okinawa Prefecture. The Ryukyu Kingdom flourished from the 15th to the 19th century through trade with China, Japan and Southeast Asia. The properties include the remains of Shuri Castle and other gusuku castles, as well as Sefa-utaki, a sacred place of the local faith. They were registered as a World Heritage Site in 2000.",
+      "image": "ryukyu.jpg",
+      "imageSource": "663highland / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Naha_Shuri_Castle16s5s3200.jpg",
+      "license": "CC BY 2.5（GFDL・CC BY-SA 3.0との選択制）"
+    },
+    {
+      "name": "紀伊山地の霊場と参詣道",
+      "prefecture": "三重県・奈良県・和歌山県",
+      "category": "世界遺産（文化）",
+      "description": "吉野・大峯、熊野三山、高野山の3つの霊場と、熊野古道などの参詣道。神道と仏教、自然信仰が結びついた文化を伝える。2004年に登録",
+      "descriptionEn": "The Sacred Sites and Pilgrimage Routes in the Kii Mountain Range stretch across Mie, Nara and Wakayama Prefectures. They connect three sacred areas: Yoshino and Omine, Kumano Sanzan, and Koyasan. The old pilgrimage routes, including the Kumano Kodo, show how Shinto and Buddhism blended with the worship of nature. Like the Camino de Santiago in Spain, the Kumano Kodo is a pilgrimage route registered as World Heritage, and the site was registered in 2004.",
+      "image": "kii.jpg",
+      "imageSource": "Zairon / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Nachikatsuura_Seiganto-ji_Three-Storied_Pagoda_%26_Nachi_Falls_09.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "石見銀山遺跡とその文化的景観",
+      "prefecture": "島根県",
+      "category": "世界遺産（文化）",
+      "description": "16〜17世紀に世界有数の産出量を誇った銀山。鉱山跡や町並み、銀を運んだ道や港が残り、自然と調和した鉱山として評価された。2007年に登録",
+      "descriptionEn": "Iwami Ginzan Silver Mine in Shimane Prefecture was one of the largest silver mines in the world in the 16th and 17th centuries. At its peak, silver from Japan made up a large share of the world's production. The site includes mine tunnels, old mining towns, and the roads and ports used to carry the silver. It was registered in 2007 as a cultural landscape where mining was carried out in harmony with nature.",
+      "image": "iwamiginzan.jpg",
+      "imageSource": "663highland / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:180504_Omori_of_Iwami_Ginzan_Silver_Mine_Oda_Shimane_pref_Japan02bs4.jpg",
+      "license": "CC BY-SA 4.0（GFDL・Free Art Licenseとの選択制）"
+    },
+    {
+      "name": "平泉",
+      "prefecture": "岩手県",
+      "category": "世界遺産（文化）",
+      "description": "奥州藤原氏が仏教の浄土（極楽）を表そうと築いた寺院や庭園。金箔に覆われた中尊寺金色堂が有名。2011年に登録",
+      "descriptionEn": "Hiraizumi in Iwate Prefecture was the base of the Oshu Fujiwara clan, which ruled northern Japan in the 11th and 12th centuries. Its temples and gardens were built to represent the Pure Land, the Buddhist paradise. The most famous building, Konjikido at Chuson-ji Temple, is covered with gold leaf. Hiraizumi was registered as a World Heritage Site in 2011.",
+      "image": "hiraizumi.jpg",
+      "imageSource": "skyseeker (Flickr) / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Golden_Hall,_Chusonji_temple,_Hiraizumi_-_Nov_13,_2011.jpg",
+      "license": "CC BY 2.0"
+    },
+    {
+      "name": "富岡製糸場と絹産業遺産群",
+      "prefecture": "群馬県",
+      "category": "世界遺産（文化）",
+      "description": "1872年に明治政府がフランスの技術を取り入れて開いた官営模範工場と、養蚕に関わる3つの資産。日本の生糸の大量生産に貢献した。2014年に登録",
+      "descriptionEn": "Tomioka Silk Mill in Gunma Prefecture was opened by the Meiji government in 1872 as a model factory using technology from France. It helped Japan mass-produce high-quality raw silk, which became the country's main export. The site also includes related places for raising silkworms and storing their eggs. They were registered together as a World Heritage Site in 2014.",
+      "image": "tomioka.jpg",
+      "imageSource": "Hasec / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Tomioka_Silk_Mill_East_Cocoon_Warehouse05.jpg",
+      "license": "パブリックドメイン"
+    },
+    {
+      "name": "明治日本の産業革命遺産",
+      "prefecture": "福岡県・佐賀県・長崎県・熊本県・鹿児島県・山口県・岩手県・静岡県",
+      "category": "世界遺産（文化）",
+      "description": "製鉄・製鋼、造船、石炭産業で日本が急速に産業化した歴史を伝える8県23の資産。端島（軍艦島）や官営八幡製鐵所など。2015年に登録",
+      "descriptionEn": "The Sites of Japan's Meiji Industrial Revolution are 23 properties in eight prefectures, mainly in Kyushu and Yamaguchi. They show how Japan industrialized rapidly in iron and steel, shipbuilding and coal mining from the 1850s to 1910. Well-known properties include Hashima Island, nicknamed \"Battleship Island,\" and the Imperial Steel Works in Yawata. They were registered as a World Heritage Site in 2015.",
+      "image": "meiji-industrial.jpg",
+      "imageSource": "Jakub Hałun / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Hashima,_Nagasaki,_Japan,_20240814_1424_3410.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "ル・コルビュジエの建築作品（国立西洋美術館）",
+      "prefecture": "東京都",
+      "category": "世界遺産（文化）",
+      "description": "フランスの建築家ル・コルビュジエが設計した上野の美術館。7か国17の作品をまとめた世界遺産の一つで、日本にある唯一の作品。2016年に登録",
+      "descriptionEn": "The National Museum of Western Art in Ueno, Tokyo, was designed by the French-Swiss architect Le Corbusier and completed in 1959. It is part of a World Heritage Site made up of 17 of his works in seven countries on three continents. It is the only one of these works in Japan, and it shows his ideas of modern architecture. It was registered in 2016.",
+      "image": "seiyo-museum.jpg",
+      "imageSource": "663highland / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:National_museum_of_western_art05s3200.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "「神宿る島」宗像・沖ノ島と関連遺産群",
+      "prefecture": "福岡県",
+      "category": "世界遺産（文化）",
+      "description": "島そのものが神として信仰されてきた沖ノ島と関連の遺産。約8万点の奉献品がすべて国宝に指定され「海の正倉院」と呼ばれる。2017年に登録",
+      "descriptionEn": "The Sacred Island of Okinoshima and Associated Sites in the Munakata Region are in Fukuoka Prefecture. Okinoshima has been worshipped as a god itself, and about 80,000 offerings from the 4th to the 9th century, all designated National Treasures, were found there. Because of this, the island is sometimes called the \"Shosoin of the Sea.\" Ordinary people are not allowed to land on the island, and the site was registered in 2017.",
+      "image": "okinoshima.jpg",
+      "imageSource": "Indiana jo / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Okinoshima_viewing_01.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "長崎と天草地方の潜伏キリシタン関連遺産",
+      "prefecture": "長崎県・熊本県",
+      "category": "世界遺産（文化）",
+      "description": "キリスト教が禁じられた時代に、ひそかに信仰を守り続けた人々の12の資産。集落や、信徒発見の舞台となった大浦天主堂など。2018年に登録",
+      "descriptionEn": "The Hidden Christian Sites in the Nagasaki Region are 12 sites in Nagasaki and Kumamoto Prefectures. While Christianity was banned in Japan from the 17th to the 19th century, Christians secretly kept their faith while appearing to follow Buddhism or Shinto. The sites include villages and Oura Cathedral, where hidden Christians revealed their faith to a French priest in 1865. They were registered as a World Heritage Site in 2018.",
+      "image": "sempuku-kirishitan.jpg",
+      "imageSource": "663highland / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Oura_Church_Nagasaki_Japan01s5.jpg",
+      "license": "CC BY 2.5（GFDL・CC BY-SA 3.0との選択制）"
+    },
+    {
+      "name": "百舌鳥・古市古墳群",
+      "prefecture": "大阪府",
+      "category": "世界遺産（文化）",
+      "description": "4世紀後半から5世紀後半に造られた49基の古墳。上から見ると鍵穴の形をした前方後円墳が特徴で、仁徳天皇陵古墳（大仙古墳）は世界最大級の墓。2019年に登録",
+      "descriptionEn": "The Mozu-Furuichi Kofun Group in Osaka Prefecture is made up of 49 ancient burial mounds built from the late 4th to the late 5th century. Kofun are tombs for powerful rulers, and many of them have a keyhole shape when seen from above. The largest, the Tomb of Emperor Nintoku, also called Daisen Kofun, is one of the largest tombs in the world. They were registered as a World Heritage Site in 2019.",
+      "image": "mozu-furuichi.jpg",
+      "imageSource": "Sakai Yayoi / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Haisho_of_Daisen_Kofun,_Mozu_Kofun_Group,_Sakai,_Osaka.jpg",
+      "license": "CC0"
+    },
+    {
+      "name": "北海道・北東北の縄文遺跡群",
+      "prefecture": "北海道・青森県・岩手県・秋田県",
+      "category": "世界遺産（文化）",
+      "description": "農耕をせず、狩猟・漁労・採集で1万年以上定住した縄文人の暮らしを伝える17の遺跡。三内丸山遺跡や環状列石など。2021年に登録",
+      "descriptionEn": "The Jomon Prehistoric Sites in Northern Japan are 17 sites in Hokkaido, Aomori, Iwate and Akita. They show how the Jomon people lived a settled life for more than 10,000 years by hunting, fishing and gathering, without farming. The sites include large villages such as Sannai-Maruyama and stone circles used for rituals. They were registered as a World Heritage Site in 2021.",
+      "image": "jomon.jpg",
+      "imageSource": "663highland / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:140913_Sannai-Maruyama_site_Aomori_Japan01bs6bs6.jpg",
+      "license": "CC BY 2.5（GFDL・CC BY-SA 3.0との選択制）"
+    },
+    {
+      "name": "佐渡島の金山",
+      "prefecture": "新潟県",
+      "category": "世界遺産（文化）",
+      "description": "江戸時代に手作業の伝統的な技術で金を産出した鉱山。相川鶴子金銀山と西三川砂金山からなり、山が真っ二つに割れた「道遊の割戸」が有名。2024年に登録",
+      "descriptionEn": "The Sado Island Gold Mines in Niigata Prefecture are made up of the Aikawa-Tsurushi and Nishimikawa mine sites. During the Edo period, gold was produced there using traditional handcraft techniques, at a time when mines in Europe were becoming mechanized. The famous Doyu-no-Warito, a mountain split in two by mining, can still be seen today. The mines were registered as a World Heritage Site in 2024.",
+      "image": "sado.jpg",
+      "imageSource": "inunami (Flickr) / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Sado_20220503101130_(52277558505).jpg",
+      "license": "CC BY 2.0"
+    },
+    {
+      "name": "飛鳥・藤原の宮都",
+      "prefecture": "奈良県",
+      "category": "世界遺産（文化）",
+      "description": "6世紀末から8世紀初めの飛鳥時代、日本が律令国家へと歩んだ舞台。日本初の本格的な都城・藤原京や、極彩色の壁画が見つかった高松塚古墳など19の資産。2026年に日本27件目の世界遺産として登録",
+      "descriptionEn": "The Asuka-Fujiwara sites are 19 properties in Asuka, Kashihara and Sakurai in Nara Prefecture. From the late 6th to the early 8th century, this area was the stage where Japan developed into a centralized state governed by law. Fujiwara-kyo was Japan's first full-scale capital city, and the site also includes the Takamatsuzuka Tumulus, where colorful wall paintings were discovered. It was registered in 2026 as Japan's 27th World Heritage Site.",
+      "image": "asuka-fujiwara.jpg",
+      "imageSource": "663highland / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ishibutai-kofun_Asuka_Nara_pref05n4592.jpg",
+      "license": "CC BY 2.5（GFDL・CC BY-SA 3.0との選択制）"
+    },
+    {
+      "name": "白神山地",
+      "prefecture": "青森県・秋田県",
+      "category": "世界遺産（自然）",
+      "description": "人の手がほとんど入っていない、東アジア最大級のブナの原生林。ツキノワグマやクマゲラなど多くの動物がすむ。1993年に屋久島とともに日本初の世界自然遺産に登録",
+      "descriptionEn": "Shirakami-Sanchi is a mountain area on the border of Aomori and Akita Prefectures. It has one of the largest virgin beech forests in East Asia, almost untouched by people. The forest is home to many animals, such as Asian black bears and black woodpeckers. In 1993, it became one of Japan's first Natural World Heritage Sites, together with Yakushima.",
+      "image": "shirakami.jpg",
+      "imageSource": "C.K. Tse (Flickr) / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:白神山地_暗門滝.jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "name": "小笠原諸島",
+      "prefecture": "東京都",
+      "category": "世界遺産（自然）",
+      "description": "東京から約1,000km南の島々。大陸と一度もつながったことがなく、独自の進化をとげた生物が多いことから「東洋のガラパゴス」と呼ばれる。2011年に登録",
+      "descriptionEn": "The Ogasawara Islands lie about 1,000 kilometers south of central Tokyo, but they are part of Tokyo. They have never been connected to a continent, so many plants and animals there evolved in their own unique ways. The islands are sometimes called the \"Galapagos of the Orient\" and are famous for their many kinds of land snails. They were registered as a Natural World Heritage Site in 2011.",
+      "image": "ogasawara.jpg",
+      "imageSource": "Ootahara / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kominato_Beach_that_I_looked_at_from_the_Nakayama_Pass_in_Chichijima_Island,Ogasawara,Tokyo,Japan.jpg",
+      "license": "CC0"
+    },
+    {
+      "name": "奄美大島、徳之島、沖縄島北部及び西表島",
+      "prefecture": "鹿児島県・沖縄県",
+      "category": "世界遺産（自然）",
+      "description": "亜熱帯の森に、アマミノクロウサギ、ヤンバルクイナ、イリオモテヤマネコなど、ここにしかいない希少な生き物がすむ4つの島の地域。2021年に登録",
+      "descriptionEn": "This site covers four areas in Kagoshima and Okinawa Prefectures: Amami-Oshima, Tokunoshima, the northern part of Okinawa Island and Iriomote Island. Their subtropical forests are home to many rare animals found nowhere else, such as the Amami rabbit, the Okinawa rail and the Iriomote cat. These species make the islands very important for the world's biodiversity. The site was registered as a Natural World Heritage Site in 2021.",
+      "image": "amami-okinawa.jpg",
+      "imageSource": "Mmsmr / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:アマミノクロウサギ_Pentalagus_furnessi_Amami-Oshima,_Japan.jpg",
+      "license": "CC0"
     }
   ]
 }
