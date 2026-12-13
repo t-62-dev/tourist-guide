@@ -25,19 +25,24 @@ body {
 /* ===== 見出し ===== */
 .quiz-header {
   display: flex;
+  flex-wrap: wrap;               /* 横に入りきらないときは、進み具合を次の行へ */
   justify-content: space-between;
   align-items: baseline;
+  column-gap: 12px;
+  margin-bottom: 12px;
 }
 
 h1 {
-  margin: 0 0 12px;
+  margin: 0;
   font-size: 1.4rem;
+  white-space: nowrap;           /* タイトルは途中で折り返さない */
 }
 
 .progress {
-  margin: 0;
+  margin: 0 0 0 auto;            /* 次の行に回ったときも右寄せ */
   font-size: 0.9rem;
   color: #666;
+  white-space: nowrap;
 }
 
 /* ===== 左上のアプリ名（押すとスタート画面へ） ===== */
