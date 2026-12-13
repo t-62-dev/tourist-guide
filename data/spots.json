@@ -5,6 +5,7 @@
       "prefecture": "奈良県",
       "category": "世界遺産（文化）",
       "description": "現存する世界最古の木造建築群。1993年に「法隆寺地域の仏教建造物」として日本初の世界遺産に登録",
+      "descriptionEn": "Horyu-ji is a Buddhist temple in Ikaruga, Nara Prefecture, founded in the early 7th century by Prince Shotoku, a key figure in spreading Buddhism in Japan. Its Western Precinct includes the Golden Hall and the Five-storied Pagoda, which are among the oldest surviving wooden buildings in the world. The temple also holds many important Buddhist statues and treasures. In 1993, it became one of Japan's first World Heritage Sites as \"Buddhist Monuments in the Horyu-ji Area.\"",
       "image": "horyuji.jpg",
       "imageSource": "663highland / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Horyu-ji06s3200.jpg",
       "license": "CC BY 2.5"
@@ -14,6 +15,7 @@
       "prefecture": "兵庫県",
       "category": "世界遺産（文化）",
       "description": "白い外観から「白鷺城」と呼ばれる。天守は国宝で、1993年に日本初の世界遺産のひとつとして登録",
+      "descriptionEn": "Himeji Castle in Hyogo Prefecture is the finest surviving example of a Japanese castle from the early 17th century. It is nicknamed \"White Heron Castle\" (Shirasagi-jo) because its white plastered walls look like a bird spreading its wings. The main keep has survived wars and natural disasters, and it is a National Treasure. In 1993, it became one of Japan's first World Heritage Sites.",
       "image": "himejijo.jpg",
       "imageSource": "Reggaeman / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Himeji_Castle_The_Keep_Towers.jpg",
       "license": "パブリックドメイン"
@@ -23,6 +25,7 @@
       "prefecture": "京都府・滋賀県",
       "category": "世界遺産（文化）",
       "description": "京都市・宇治市・大津市の17の寺社と城（清水寺、金閣寺、二条城など）。1994年に登録",
+      "descriptionEn": "The Historic Monuments of Ancient Kyoto are 17 temples, shrines and a castle in the cities of Kyoto, Uji and Otsu. Kyoto served as Japan's capital for more than 1,000 years, from 794 to 1868, and became the center of Japanese culture. Famous sites include Kiyomizu-dera, Kinkaku-ji, Ginkaku-ji, Nijo Castle and Byodo-in in Uji. They were registered as a World Heritage Site in 1994.",
       "image": "kyoto.jpg",
       "imageSource": "Fg2 / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kinkaku3402.jpg",
       "license": "パブリックドメイン"
@@ -32,6 +35,7 @@
       "prefecture": "岐阜県・富山県",
       "category": "世界遺産（文化）",
       "description": "急な茅葺き屋根の合掌造りが残る山あいの集落。1995年に登録",
+      "descriptionEn": "Shirakawa-go in Gifu Prefecture and Gokayama in Toyama Prefecture are mountain villages known for their gassho-zukuri farmhouses. \"Gassho\" means \"praying hands,\" describing the steep thatched roofs that let heavy snow slide off. In the past, villagers used the large attic spaces for raising silkworms. The villages were registered as a World Heritage Site in 1995.",
       "image": "shirakawago.jpg",
       "imageSource": "663highland / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ogi_Shirakawa-gō,_Gifu,_Japan.jpg",
       "license": "CC BY 2.5（GFDLとの選択制）"
@@ -41,6 +45,7 @@
       "prefecture": "広島県",
       "category": "世界遺産（文化）",
       "description": "1945年の原子爆弾の被害を伝える建物。核兵器廃絶と平和を訴える遺産として1996年に登録",
+      "descriptionEn": "The Hiroshima Peace Memorial, often called the Atomic Bomb Dome, was originally the Hiroshima Prefectural Industrial Promotion Hall. On August 6, 1945, the first atomic bomb used in war exploded almost directly above it, but part of the building remained standing. It has been preserved in its ruined state to show the horror of nuclear weapons. It was registered in 1996 as a symbol of the hope for lasting world peace.",
       "image": "genbakudome.jpg",
       "imageSource": "Fg2 / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:HiroshimaGembakuDome6747.jpg",
       "license": "パブリックドメイン"
@@ -50,6 +55,7 @@
       "prefecture": "広島県",
       "category": "世界遺産（文化）",
       "description": "海の上に建つ社殿と大鳥居で知られる。平清盛が今の形に整えた。1996年に登録",
+      "descriptionEn": "Itsukushima Shrine stands on Miyajima Island in Hiroshima Prefecture, which has long been worshipped as a sacred island. The shrine buildings are built over the sea, and its great torii gate seems to float on the water at high tide. Taira no Kiyomori, a powerful warrior of the 12th century, developed the shrine into its present form. It was registered as a World Heritage Site in 1996.",
       "image": "itsukushima.jpg",
       "imageSource": "Fg2 / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:ItsukushimaTorii7379.jpg",
       "license": "パブリックドメイン"
@@ -59,6 +65,7 @@
       "prefecture": "栃木県",
       "category": "世界遺産（文化）",
       "description": "東照宮・二荒山神社・輪王寺の「二社一寺」。徳川家康をまつる東照宮の陽明門が有名。1999年に登録",
+      "descriptionEn": "The Shrines and Temples of Nikko in Tochigi Prefecture are made up of two shrines and one temple: Toshogu, Futarasan Shrine and Rinno-ji. Toshogu enshrines Tokugawa Ieyasu, the founder of the Tokugawa shogunate. Its Yomeimon Gate is covered with hundreds of colorful carvings, and the famous \"three wise monkeys\" carving can also be seen at Toshogu. The site was registered as a World Heritage Site in 1999.",
       "image": "nikko.jpg",
       "imageSource": "Fg2 / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:NikkoYomeimonInsideView5200.jpg",
       "license": "パブリックドメイン"
@@ -68,6 +75,7 @@
       "prefecture": "鹿児島県",
       "category": "世界遺産（自然）",
       "description": "樹齢数千年といわれる縄文杉などの屋久杉の森。1993年に白神山地とともに日本初の世界自然遺産に登録",
+      "descriptionEn": "Yakushima is a round, mountainous island off the southern tip of Kyushu in Kagoshima Prefecture. It has very heavy rainfall, and its forests are home to Yakusugi, Japanese cedar trees over 1,000 years old. The most famous of them, Jomon Sugi, is said to be several thousand years old. In 1993, Yakushima became one of Japan's first Natural World Heritage Sites, together with Shirakami-Sanchi.",
       "image": "yakushima.jpg",
       "imageSource": "JoshBerglund19 (Flickr) / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Jomon_Sugi.jpg",
       "license": "CC BY 2.0"
@@ -77,6 +85,7 @@
       "prefecture": "北海道",
       "category": "世界遺産（自然）",
       "description": "流氷がもたらす豊かな海と陸の生態系が評価された半島。2005年に登録",
+      "descriptionEn": "Shiretoko is a peninsula in northeastern Hokkaido, often described as one of Japan's last untouched wildernesses. In winter, drift ice reaches its coast, one of the southernmost places in the Northern Hemisphere where sea ice forms. The ice supports a rich food chain that connects the sea and the land, from plankton and salmon to brown bears and Steller's sea eagles. It was registered as a Natural World Heritage Site in 2005.",
       "image": "shiretoko.jpg",
       "imageSource": "663highland / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:140829_At_Shiretoko_Goko_Lakes_Hokkaido_Japan09s3.jpg",
       "license": "CC BY 2.5"
@@ -86,6 +95,7 @@
       "prefecture": "静岡県・山梨県",
       "category": "世界遺産（文化）",
       "description": "「信仰の対象と芸術の源泉」として、自然遺産ではなく文化遺産で2013年に登録",
+      "descriptionEn": "At 3,776 meters, Mount Fuji is Japan's highest mountain and a symbol of the country. Since ancient times, people have worshipped it as a sacred mountain, and climbing it was an act of faith. It has also inspired many artists, including Hokusai, whose ukiyo-e prints made it famous around the world. In 2013, it was registered as a Cultural, not Natural, Heritage Site under the title \"Fujisan, sacred place and source of artistic inspiration.\"",
       "image": "fujisan.jpg",
       "imageSource": "Manishprabhune / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Chureito_Pagoda_and_Mount_Fuji.jpg",
       "license": "CC BY-SA 4.0"

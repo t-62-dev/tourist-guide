@@ -145,6 +145,27 @@ h1 {
   margin: 12px 0;
 }
 
+/* ===== 英語の概要 ===== */
+.english {
+  margin: 0 0 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e3ddd0;
+}
+
+.english-heading {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  color: #3b5b8a;
+  letter-spacing: 0.05em;
+}
+
+.description-en {
+  margin: 0;
+  font-size: 1rem;      /* スマホでも読みやすい大きさ（16px） */
+  line-height: 1.7;     /* 英文は行間を少し広めに */
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
 .next-button {
   width: 100%;
   padding: 14px;

@@ -86,6 +86,11 @@ function checkAnswer(clickedButton, spot) {
   document.getElementById("info-category").textContent = spot.category;
   document.getElementById("info-description").textContent = spot.description;
 
+  // 英語の概要（データに入っているときだけ表示する）
+  const englishText = (spot.descriptionEn || "").trim();
+  document.getElementById("info-description-en").textContent = englishText;
+  document.getElementById("english").hidden = englishText === "";
+
   const isLast = current === order.length - 1;
   nextButton.textContent = isLast ? "結果を見る" : "次の問題へ";
   resultEl.hidden = false;
