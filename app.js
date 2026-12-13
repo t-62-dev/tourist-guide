@@ -9,6 +9,8 @@ const DATA_FILE = "data/spots.json"; // 問題データの場所
 const IMAGE_FOLDER = "images/";       // 写真を入れるフォルダ
 const CHOICE_COUNT = 4;               // 選択肢の数（4択）
 const DAILY_COUNT = 5;                // 1日に出題する問題数
+const REVIEW_MAX_PER_DAY = 3;         // 1日の5問のうち、復習問題を最大何問入れるか
+const PRACTICE_COUNT = 5;             // 「もう5問練習する」で出題する問題数
 const STORAGE_KEY = "touristQuiz.record"; // ブラウザに記録を保存するときの名前
 
 // 画面の部品を取り出しておく
@@ -30,6 +32,8 @@ let spots = [];    // 全問題
 let order = [];    // 今日出題する問題（5問）
 let current = 0;   // 今何問目か（0から数える）
 let record;        // ブラウザに保存する学習の記録
+let practice = null;     // 追加練習中の状態（ノルマ中は null）
+let lastPractice = null; // 直前の追加練習の結果（完了画面に表示する）
 
 // ---------------------------------------------
 // 日付の計算
@@ -63,6 +67,7 @@ function emptyRecord() {
     streak: 0,          // 連続日数
     totalAnswered: 0,   // これまでに答えた問題数
     totalCorrect: 0,    // これまでに正解した問題数
+    reviewList: [],     // 間違えた問題（観光地の名前）。正解するまで残る
     today: null,        // 今日の進み具合
   };
 }
@@ -106,22 +111,74 @@ function prepareToday() {
   }
 
   if (!record.today || record.today.date !== today || order.length !== count) {
-    // 新しい日（または問題データが変わった）：5問をランダムに選ぶ
-    order = shuffle(spots).slice(0, count);
+    // 新しい日（または問題データが変わった）：5問を選ぶ
+    order = pickTodayQuestions(count);
     record.today = {
       date: today,
       questions: order.map((spot) => spot.name),
       answered: record.today && record.today.date === today ? record.today.answered : 0,
       correct: record.today && record.today.date === today ? record.today.correct : 0,
+      practiced: record.today && record.today.date === today ? record.today.practiced || [] : [],
     };
     saveRecord();
   }
 
+  if (!record.today.practiced) record.today.practiced = []; // 古い記録への対応
   current = record.today.answered;
 }
 
+// 追加練習の問題を選ぶ：今日まだ出ていない問題を優先し、足りなければ今日出た問題から選ぶ
+function pickPracticeQuestions(count) {
+  const seenToday = [...record.today.questions, ...record.today.practiced];
+  const notSeen = shuffle(spots.filter((spot) => !seenToday.includes(spot.name)));
+  const seen = shuffle(spots.filter((spot) => seenToday.includes(spot.name)));
+  return [...notSeen, ...seen].slice(0, count);
+}
+
+// 今日の問題を選ぶ：復習リストの問題を先に入れ、残りをほかの問題からランダムに選ぶ
+function pickTodayQuestions(count) {
+  const allReview = shuffle(spots.filter((spot) => isInReview(spot)));
+  const reviewSpots = allReview.slice(0, Math.min(REVIEW_MAX_PER_DAY, count));
+
+  // 残りは、復習リストに入っていない問題から選ぶ
+  // （それでも足りないときだけ、残りの復習問題で補う）
+  const notReview = shuffle(spots.filter((spot) => !isInReview(spot)));
+  const leftoverReview = allReview.slice(reviewSpots.length);
+  const otherSpots = [...notReview, ...leftoverReview].slice(0, count - reviewSpots.length);
+
+  // 復習問題が最初にかたまらないよう、最後に順番を混ぜる
+  return shuffle([...reviewSpots, ...otherSpots]);
+}
+
+// この問題が復習リストに入っているか
+function isInReview(spot) {
+  return record.reviewList.includes(spot.name);
+}
+
+// 間違えたら復習リストに入れ、正解したら外す
+function updateReviewList(spot, isCorrect) {
+  if (isCorrect) {
+    record.reviewList = record.reviewList.filter((name) => name !== spot.name);
+  } else if (!isInReview(spot)) {
+    record.reviewList.push(spot.name);
+  }
+}
+
 // 1問答えるたびに記録する
-function recordAnswer(isCorrect) {
+function recordAnswer(spot, isCorrect) {
+  updateReviewList(spot, isCorrect);
+
+  // 追加練習：正答率と復習リストにだけ反映する（今日のノルマと連続日数は変えない）
+  if (practice) {
+    record.totalAnswered++;
+    if (isCorrect) {
+      record.totalCorrect++;
+      practice.correct++;
+    }
+    saveRecord();
+    return;
+  }
+
   record.today.answered++;
   record.totalAnswered++;
   if (isCorrect) {
@@ -178,11 +235,24 @@ function makeChoices(answer) {
   return shuffle([answer.name, ...wrongNames]);
 }
 
+// 今解いている問題の一覧と、何問目か（ノルマ中と追加練習中で切り替える）
+function activeQuestions() {
+  return practice ? practice.questions : order;
+}
+
+function activeIndex() {
+  return practice ? practice.index : current;
+}
+
 // 1問を画面に表示する
 function showQuestion() {
-  const spot = order[current];
+  const questions = activeQuestions();
+  const index = activeIndex();
+  const spot = questions[index];
 
-  progressEl.textContent = `今日の ${current + 1} / ${order.length} 問目`;
+  const label = practice ? "練習" : "今日の";
+  const reviewMark = isInReview(spot) ? "（復習）" : "";
+  progressEl.textContent = `${label} ${index + 1} / ${questions.length} 問目${reviewMark}`;
   photoEl.src = IMAGE_FOLDER + spot.image;
   photoEl.alt = "観光地の写真（名前を当ててください）";
   creditEl.textContent = `出典：${spot.imageSource}／ライセンス：${spot.license}`;
@@ -203,7 +273,8 @@ function showQuestion() {
 // ボタンが押されたら答え合わせをする
 function checkAnswer(clickedButton, spot) {
   const isCorrect = clickedButton.textContent === spot.name;
-  recordAnswer(isCorrect);
+  const wasReview = isInReview(spot);
+  recordAnswer(spot, isCorrect);
   updateStats();
 
   // すべてのボタンを押せなくして、正解のボタンに色をつける
@@ -214,7 +285,11 @@ function checkAnswer(clickedButton, spot) {
   if (!isCorrect) clickedButton.classList.add("wrong");
 
   // 結果と解説を表示する
-  judgeEl.textContent = isCorrect ? "⭕ 正解！" : "❌ 不正解";
+  if (isCorrect) {
+    judgeEl.textContent = wasReview ? "⭕ 正解！ 復習リストから外しました" : "⭕ 正解！";
+  } else {
+    judgeEl.textContent = "❌ 不正解（復習リストに入れました）";
+  }
   judgeEl.className = "judge " + (isCorrect ? "correct" : "wrong");
   document.getElementById("info-name").textContent = spot.name;
   document.getElementById("info-prefecture").textContent = spot.prefecture;
@@ -226,8 +301,12 @@ function checkAnswer(clickedButton, spot) {
   document.getElementById("info-description-en").textContent = englishText;
   document.getElementById("english").hidden = englishText === "";
 
-  const isLast = current === order.length - 1;
-  nextButton.textContent = isLast ? "今日の結果を見る" : "次の問題へ";
+  const isLast = activeIndex() === activeQuestions().length - 1;
+  if (!isLast) {
+    nextButton.textContent = "次の問題へ";
+  } else {
+    nextButton.textContent = practice ? "練習の結果を見る" : "今日の結果を見る";
+  }
   resultEl.hidden = false;
   resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
@@ -240,6 +319,20 @@ nextButton.addEventListener("click", () => {
     return;
   }
 
+  // 追加練習中
+  if (practice) {
+    practice.index++;
+    if (practice.index < practice.questions.length) {
+      showQuestion();
+    } else {
+      lastPractice = { count: practice.questions.length, correct: practice.correct };
+      practice = null;
+      showDailyDone();
+    }
+    return;
+  }
+
+  // ノルマ中
   current++;
   if (current < order.length) {
     showQuestion();
@@ -247,6 +340,19 @@ nextButton.addEventListener("click", () => {
     showDailyDone();
   }
 });
+
+// 「もう5問練習する」ボタン：追加で5問出題する
+function startPractice() {
+  const questions = pickPracticeQuestions(Math.min(PRACTICE_COUNT, spots.length));
+  record.today.practiced.push(...questions.map((spot) => spot.name));
+  saveRecord();
+
+  practice = { questions, index: 0, correct: 0 };
+  quizAreaEl.hidden = false;
+  messageEl.hidden = true;
+  showQuestion();
+  window.scrollTo({ top: 0 });
+}
 
 // 今日の5問が終わったら「今日のノルマ完了」を表示する
 function showDailyDone() {
@@ -265,15 +371,39 @@ function showDailyDone() {
   const streak = document.createElement("p");
   streak.textContent = `${currentStreak()}日連続で達成中です。`;
 
+  const review = document.createElement("p");
+  review.textContent =
+    record.reviewList.length === 0
+      ? "復習リストは空です。"
+      : `復習リストに ${record.reviewList.length} 問あります。明日の5問に優先して出題します。`;
+
+  messageEl.append(title, score, streak);
+
+  // 直前に追加練習をしていたら、その結果も出す
+  if (lastPractice) {
+    const practiceScore = document.createElement("p");
+    practiceScore.textContent = `追加練習：${lastPractice.count} 問中 ${lastPractice.correct} 問正解でした。`;
+    messageEl.append(practiceScore);
+  }
+
+  const practiceButton = document.createElement("button");
+  practiceButton.type = "button";
+  practiceButton.className = "next-button";
+  practiceButton.textContent = "もう5問練習する";
+  practiceButton.addEventListener("click", startPractice);
+
   const note = document.createElement("p");
   note.className = "done-note";
-  note.textContent = "また明日、新しい5問に挑戦しましょう。";
+  note.textContent =
+    "追加練習の結果は、正答率と復習リストに反映されます（連続日数は1日1回だけ数えます）。";
 
-  messageEl.append(title, score, streak, note);
+  messageEl.append(review, practiceButton, note);
 }
 
 // 今日の分を始める（途中までやっていれば続きから）
 function startToday() {
+  practice = null;
+  lastPractice = null;
   prepareToday();
   updateStats();
 
