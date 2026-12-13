@@ -287,7 +287,7 @@ function showQuestion() {
   const reviewMark = isInReview(spot) ? "（復習）" : "";
   progressEl.textContent = `${label} ${index + 1} / ${questions.length} 問目${reviewMark}`;
   photoEl.src = IMAGE_FOLDER + spot.image;
-  photoEl.alt = "観光地の写真（名前を当ててください）";
+  photoEl.alt = "世界遺産の写真（名前を当ててください）";
   creditEl.textContent = `出典：${spot.imageSource}／ライセンス：${spot.license}`;
 
   resultEl.hidden = true;
