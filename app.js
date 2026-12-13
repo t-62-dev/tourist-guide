@@ -1,6 +1,6 @@
 // =============================================
 // 観光地クイズ（写真を見て名前を4択で当てる）
-// ・1日5問のノルマ制
+// ・1日10問のノルマ制
 // ・連続日数、今日の正解数、これまでの正答率をブラウザの中に記録する
 // =============================================
 
@@ -8,9 +8,9 @@
 const DATA_FILE = "data/spots.json"; // 問題データの場所
 const IMAGE_FOLDER = "images/";       // 写真を入れるフォルダ
 const CHOICE_COUNT = 4;               // 選択肢の数（4択）
-const DAILY_COUNT = 5;                // 1日に出題する問題数
-const REVIEW_MAX_PER_DAY = 3;         // 1日の5問のうち、復習問題を最大何問入れるか
-const PRACTICE_COUNT = 5;             // 「もう5問練習する」で出題する問題数
+const DAILY_COUNT = 10;               // 1日に出題する問題数
+const REVIEW_MAX_PER_DAY = 5;         // 1日の問題のうち、復習問題を最大何問入れるか
+const PRACTICE_COUNT = 10;            // 「もう10問練習する」で出題する問題数
 const STORAGE_KEY = "touristQuiz.record"; // ブラウザに記録を保存するときの名前
 
 // 画面の部品を取り出しておく
@@ -29,7 +29,7 @@ const rateEl = document.getElementById("stat-rate");
 
 // クイズの状態
 let spots = [];    // 全問題
-let order = [];    // 今日出題する問題（5問）
+let order = [];    // 今日出題する問題（DAILY_COUNT 問）
 let current = 0;   // 今何問目か（0から数える）
 let record;        // ブラウザに保存する学習の記録
 let practice = null;     // 追加練習中の状態（ノルマ中は null）
@@ -98,20 +98,26 @@ function currentStreak() {
   return 0;
 }
 
-// 今日の分の問題を用意する（日付が変わっていたら新しく5問選ぶ）
+// 今日の分の問題を用意する（日付が変わっていたら新しく DAILY_COUNT 問選ぶ）
 function prepareToday() {
   const today = todayString();
-  const count = Math.min(DAILY_COUNT, spots.length);
+  const startedToday = record.today && record.today.date === today;
 
-  if (record.today && record.today.date === today) {
+  // 今日すでに始めているときは、その日に決めた問題数のまま続ける
+  // （例：ノルマを5問から10問に変えた日は、今日の分だけ5問のまま。明日から10問）
+  const count = startedToday
+    ? record.today.questions.length
+    : Math.min(DAILY_COUNT, spots.length);
+
+  if (startedToday) {
     // 今日すでに始めている：同じ問題の続きから
     order = record.today.questions
       .map((name) => spots.find((spot) => spot.name === name))
       .filter(Boolean);
   }
 
-  if (!record.today || record.today.date !== today || order.length !== count) {
-    // 新しい日（または問題データが変わった）：5問を選ぶ
+  if (!startedToday || order.length !== count) {
+    // 新しい日（または問題データが変わって今日の問題が見つからない）：問題を選ぶ
     order = pickTodayQuestions(count);
     record.today = {
       date: today,
@@ -186,7 +192,7 @@ function recordAnswer(spot, isCorrect) {
     record.totalCorrect++;
   }
 
-  // 今日の5問目を答えたら「ノルマ完了」として連続日数を更新する
+  // 今日の最後の問題を答えたら「ノルマ完了」として連続日数を更新する
   if (record.today.answered === order.length) {
     const today = todayString();
     if (record.lastDoneDate === yesterdayString()) {
@@ -313,7 +319,7 @@ function checkAnswer(clickedButton, spot) {
 
 // 「次の問題へ」ボタン
 nextButton.addEventListener("click", () => {
-  // 解いている途中で日付が変わっていたら、新しい日の5問を始める
+  // 解いている途中で日付が変わっていたら、新しい日の問題を始める
   if (record.today.date !== todayString()) {
     startToday();
     return;
@@ -341,7 +347,7 @@ nextButton.addEventListener("click", () => {
   }
 });
 
-// 「もう5問練習する」ボタン：追加で5問出題する
+// 「もう10問練習する」ボタン：追加で PRACTICE_COUNT 問出題する
 function startPractice() {
   const questions = pickPracticeQuestions(Math.min(PRACTICE_COUNT, spots.length));
   record.today.practiced.push(...questions.map((spot) => spot.name));
@@ -354,7 +360,7 @@ function startPractice() {
   window.scrollTo({ top: 0 });
 }
 
-// 今日の5問が終わったら「今日のノルマ完了」を表示する
+// 今日の問題が終わったら「今日のノルマ完了」を表示する
 function showDailyDone() {
   quizAreaEl.hidden = true;
   progressEl.textContent = "";
@@ -375,7 +381,7 @@ function showDailyDone() {
   review.textContent =
     record.reviewList.length === 0
       ? "復習リストは空です。"
-      : `復習リストに ${record.reviewList.length} 問あります。明日の5問に優先して出題します。`;
+      : `復習リストに ${record.reviewList.length} 問あります。明日の${DAILY_COUNT}問に優先して出題します。`;
 
   messageEl.append(title, score, streak);
 
@@ -389,7 +395,7 @@ function showDailyDone() {
   const practiceButton = document.createElement("button");
   practiceButton.type = "button";
   practiceButton.className = "next-button";
-  practiceButton.textContent = "もう5問練習する";
+  practiceButton.textContent = `もう${PRACTICE_COUNT}問練習する`;
   practiceButton.addEventListener("click", startPractice);
 
   const note = document.createElement("p");
